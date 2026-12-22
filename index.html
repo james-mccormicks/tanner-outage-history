@@ -28,7 +28,7 @@ select{font:inherit;padding:4px 8px;margin-left:6px}
 .graphs h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 4px;font-size:14px;white-space:nowrap}
 .graphs h2 span{font-size:12px;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
 @media(max-width:960px){.graphs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.graphs{grid-template-columns:minmax(0,1fr)}}
+
 svg{display:block;width:100%;outline-offset:2px}
 svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto;position:relative}
@@ -45,7 +45,7 @@ th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 .bar strong{margin-right:auto}
 .bar button{font:inherit;font-size:12px;padding:3px 10px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;cursor:pointer}
 .bar button:hover:enabled{background:var(--grid)}.bar button:disabled{opacity:.4;cursor:default}
-#track{position:relative;height:44px;background:var(--page);border-radius:4px;touch-action:none;cursor:pointer;user-select:none}
+#track{position:relative;height:44px;background:var(--page);border-radius:4px;touch-action:pan-y;cursor:pointer;user-select:none}
 #track svg{position:absolute;inset:0;height:100%}
 #win{position:absolute;top:0;bottom:0;min-width:16px;border:1px solid var(--series);border-radius:4px;background:color-mix(in srgb,var(--series) 18%,transparent);cursor:grab}
 #win:active{cursor:grabbing}
@@ -65,6 +65,41 @@ th[aria-sort] button::after{opacity:1}th[aria-sort=ascending] button::after{cont
 summary{cursor:pointer;font-weight:600}
 .notes{margin-top:6px}.notes summary{font-weight:400;font-size:12px;color:var(--ink2)}
 .notes div{margin-top:8px;padding-left:10px;border-left:2px solid var(--grid)}.notes time{display:block;font-size:12px;color:var(--ink2)}
+.sortby{display:none}
+.plot svg{touch-action:pan-y}
+/* Tablets and phones: each outage becomes a card instead of a wide table row. */
+@media(max-width:900px){
+  .sortby{display:block;margin:0 0 12px}
+  #outages,#outages tbody{display:block}#outages thead{display:none}
+  #outages tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px 0;border-top:1px solid var(--grid)}
+  #outages td{display:block;padding:0;border:0;min-width:0;text-align:left;white-space:normal}
+  #outages td[data-label]::before{content:attr(data-label);display:block;font-size:12px;color:var(--ink2)}
+  #outages td:nth-child(1){order:1;font-weight:600}#outages td:nth-child(7){order:2;font-weight:600;text-align:right}
+  #outages td:nth-child(2){order:3}#outages td:nth-child(3){order:4}#outages td:nth-child(4){order:5}#outages td:nth-child(5){order:6}
+  #outages td:nth-child(6){order:7;grid-column:1/-1}#outages td:nth-child(8){order:8;grid-column:1/-1}#outages td:nth-child(9){order:9;grid-column:1/-1}
+  #outages td.empty{grid-column:1/-1;font-weight:400}
+}
+@media(max-width:600px){
+  main{padding:16px 12px 32px}
+  .card{padding:12px}
+  .actions{width:100%}.actions>*{flex:1;text-align:center;white-space:nowrap}
+  .top{gap:12px 24px;margin-bottom:12px}.top>div:first-child{flex-basis:100%}
+  .big{font-size:38px;line-height:1}.mid{font-size:20px}
+  .top label{width:100%;display:flex;align-items:center}.top select{flex:1}
+  .graphs{gap:8px;margin-bottom:8px}.graphs .card{padding:8px 10px 6px}
+  .graphs h2{display:block;line-height:1.3}.graphs h2 span{display:block}
+  #timeline{position:static;box-shadow:none;padding:10px 12px}
+  .bar strong{flex-basis:100%;font-size:13px}.bar button{flex:1}
+}
+@media(max-width:350px){.graphs{grid-template-columns:minmax(0,1fr)}}
+/* Fingers need bigger targets, and 16px menus stop iPhones zooming in. */
+@media(pointer:coarse){
+  .actions button,.source,.bar button,.sms{min-height:44px;font-size:14px}.source{display:flex;align-items:center;justify-content:center;gap:6px}
+  .sms{padding:0 16px}select{min-height:44px;font-size:16px}
+  .notes summary,details.card summary{padding:10px 0}
+  #win i{width:30px}#win i:first-child{left:-20px}#win i:last-child{right:-20px}
+  #win i:first-child::after{left:18px}#win i:last-child::after{left:9px}
+}
 </style></head><body><main>
 <header><div>
 <h1>Tanner Electric outage history</h1>
@@ -84,7 +119,7 @@ summary{cursor:pointer;font-weight:600}
   <div id="track"><svg id="over" preserveAspectRatio="none" aria-hidden="true"></svg><div id="win" tabindex="0" role="slider" aria-label="Time shown in the charts"><i></i><i></i></div></div>
   <div class="ends muted"><span id="first"></span><span>Now</span></div>
 </section></div>
-<section class="card"><h2>Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><div class="scroll"><table>
+<section class="card"><h2>Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><label class="sortby">Sort by<select id="sortby"><option value="">Current, biggest first</option><option value="lost:-1">Newest outage</option><option value="lost:1">Oldest outage</option><option value="peak:-1">Highest peak</option><option value="status:1">Status</option><option value="region:1">Region</option><option value="cause:1">Cause</option><option value="other" hidden>Custom</option></select></label><div class="scroll"><table id="outages">
 <thead><tr><th data-sort="status"><button type="button">Status</button></th><th class="n" data-sort="out"><button type="button">Out now</button></th><th class="n" data-sort="peak"><button type="button">Peak</button></th><th data-sort="lost"><button type="button">Power lost</button></th><th data-sort="listed"><button type="button">Last listed</button></th><th data-sort="cause"><button type="button">Cause</button></th><th data-sort="region"><button type="button">Region</button></th><th data-sort="note"><button type="button">Utility note</button></th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
 </main><div id="tip" hidden></div>
@@ -107,7 +142,7 @@ let queued=0;
 const queue=()=>{queued||=requestAnimationFrame(()=>{queued=0;render()})};
 
 function chart(box,pts,t0,t1,name,h){
-  const w=Math.max(box.clientWidth,160),L=36,R=6,T=8,B=20;
+  const w=Math.max(box.clientWidth,120),L=36,R=6,T=8,B=20;
   const raw=Math.max(2,...pts.map(p=>p.v)),mag=10**Math.floor(Math.log10(raw/2));
   const step=Math.max(1,[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*2>=raw&&Number.isInteger(s))||10*mag),max=step*2;
   const X=t=>L+(t-t0)/(t1-t0)*(w-L-R),Y=v=>h-B-v/max*(h-T-B);
@@ -116,7 +151,7 @@ function chart(box,pts,t0,t1,name,h){
   s.setAttribute('aria-label',`${name}: ${pts.length} checks. Use left and right arrow keys to read values.`);
   for(let i=0;i<=2;i++){const y=Y(step*i);sv(s,'line',{x1:L,x2:w-R,y1:y,y2:y,stroke:i?'var(--grid)':'var(--axis)'});sv(s,'text',{x:L-8,y:y+4,'text-anchor':'end'},num(step*i))}
   const ticks=w>420?2:1,day=t1-t0<=36*36e5;
-  for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-5,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
+  for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-5,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5&&w>180?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
   if(!pts.length)return;
   // The line runs straight across any missed checks.
   let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+'h0'});
@@ -129,8 +164,8 @@ function chart(box,pts,t0,t1,name,h){
     const tip=$('tip');tip.replaceChildren(el('strong','',num(p.v)+' out'),el('div','muted',when(p.t)));tip.hidden=false;
     const r=s.getBoundingClientRect(),x=r.left+c.cx*r.width/w;tip.style.left=(x+12+tip.offsetWidth>innerWidth?x-12-tip.offsetWidth:x+12)+'px';tip.style.top=Math.max(4,r.top+c.cy-20)+'px'};
   const hide=()=>{g.setAttribute('visibility','hidden');$('tip').hidden=true};
-  s.onpointermove=e=>{const r=s.getBoundingClientRect(),t=t0+((e.clientX-r.left)*w/r.width-L)/(w-L-R)*(t1-t0);let lo=0,hi=pts.length-1;while(lo<hi){const m=(lo+hi)>>1;pts[m].t<t?lo=m+1:hi=m}show(lo&&t-pts[lo-1].t<pts[lo].t-t?lo-1:lo)};
-  s.onpointerleave=hide;s.onblur=hide;s.onfocus=()=>show(at);
+  s.onpointerdown=s.onpointermove=e=>{const r=s.getBoundingClientRect(),t=t0+((e.clientX-r.left)*w/r.width-L)/(w-L-R)*(t1-t0);let lo=0,hi=pts.length-1;while(lo<hi){const m=(lo+hi)>>1;pts[m].t<t?lo=m+1:hi=m}show(lo&&t-pts[lo-1].t<pts[lo].t-t?lo-1:lo)};
+  s.onpointerleave=e=>{if(e.pointerType!=='touch')hide()};s.onblur=hide;s.onfocus=()=>show(at);
   s.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(at+k)}};
 }
 
@@ -181,12 +216,15 @@ function sorted(list){
     return (typeof x==='string'?x.localeCompare(y,undefined,{sensitivity:'base'}):x-y)*sort.dir;
   });
 }
-for(const th of document.querySelectorAll('[data-sort]'))th.firstChild.onclick=()=>{
-  const key=th.dataset.sort;
-  sort={key,dir:sort?.key===key?-sort.dir:SORT[key][1]};
-  for(const h of document.querySelectorAll('[data-sort]'))h===th?h.setAttribute('aria-sort',sort.dir>0?'ascending':'descending'):h.removeAttribute('aria-sort');
+function setSort(key,dir){
+  sort=key?{key,dir}:null;
+  for(const h of document.querySelectorAll('[data-sort]'))h.dataset.sort===key?h.setAttribute('aria-sort',dir>0?'ascending':'descending'):h.removeAttribute('aria-sort');
+  const menu=$('sortby'),value=key?key+':'+dir:'';
+  menu.value=[...menu.options].some(o=>o.value===value)?value:'other';
   if(data)render();
-};
+}
+for(const th of document.querySelectorAll('[data-sort]'))th.firstChild.onclick=()=>{const key=th.dataset.sort;setSort(key,sort?.key===key?-sort.dir:SORT[key][1])};
+$('sortby').onchange=()=>{const [key,dir]=$('sortby').value.split(':');setSort(key,+dir)};
 function smsButton(o){
   const td=el('td'),b=el('button','sms','Copy SMS'),text=smsText(o);
   b.type='button';b.title=text;
@@ -221,8 +259,10 @@ function render(){
   }));
   for(const p of panels)chart(p.box,p.pts,t0,t1,p.name,96);
   placeWindow(t0,t1);
-  $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));return r}));
-  if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
+  $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));
+    [,'Out now','Peak','Power lost','Last listed','Cause',,'Utility note'].forEach((label,i)=>r.children[i].dataset.label=label);
+    return r}));
+  if(!outages.length){const r=el('tr'),d=el('td','muted empty','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
   $('log').replaceChildren(...checks.slice(-100).reverse().map(c=>{const r=el('tr');r.append(el('td','t',when(c.t)),el('td','n',num(c.customers_out)),el('td','n',num(c.outage_count)),el('td','',c.areas.map(a=>`${a.name} ${num(a.out)}`).join(', ')));return r}));
 }
 function drawOverview(){
@@ -386,6 +426,7 @@ async function load(){
   drawOverview();if(!drag)render();
   if(here)showNearest();
 }
-$('range').onchange=()=>{span=$('range').value*HOUR;data&&render()};let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(data){drawOverview();render()}},150)});
+$('range').onchange=()=>{span=$('range').value*HOUR;data&&render()};addEventListener('scroll',()=>{$('tip').hidden=true},{passive:true});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(data){drawOverview();render()}},150)});
 load();setInterval(load,60000);
 </script></body></html>
