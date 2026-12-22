@@ -33,167 +33,478 @@
  "264875": {
   "id": "264875",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797846015545,
   "customers": 29,
   "peak": 29,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly.",
+  "comment": "As of 7:00am on 12/22, TEC is aware of 2 spans down and a very low hanging wire on Middlefork Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
+  "x": 129102,
+  "y": 121103,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:00am on 12/22, TEC is aware of 2 spans down and a very low hanging wire on Middlefork Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
    }
-  ],
-  "x": 129102,
-  "y": 121103
+  ]
  },
  "264925": {
   "id": "264925",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797878441819,
   "customers": 2,
   "peak": 2,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night.",
+  "comment": "As of 7:03am on 12/22, TEC is aware of a branch in the line along 150th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
+  "x": 125133,
+  "y": 120176,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:03am on 12/22, TEC is aware of a branch in the line along 150th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
    }
-  ],
-  "x": 125133,
-  "y": 120176
+  ]
  },
  "264932": {
   "id": "264932",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797885374152,
   "customers": 34,
   "peak": 34,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night.",
+  "comment": "As of 7:04am on 12/22, TEC is aware of multiple issues along 434th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
+  "x": 120123,
+  "y": 124877,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:04am on 12/22, TEC is aware of multiple issues along 434th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
    }
-  ],
-  "x": 120123,
-  "y": 124877
+  ]
  },
  "264938": {
   "id": "264938",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797887065087,
   "customers": 2,
   "peak": 2,
   "cause": "Major Event",
-  "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow.",
+  "comment": "As of 7:05am on 12/22, TEC is aware of spans down at the intersection of 464th and Mt. Si Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
+  "x": 124703,
+  "y": 124073,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:05am on 12/22, TEC is aware of spans down at the intersection of 464th and Mt. Si Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
    }
-  ],
-  "x": 124703,
-  "y": 124073
+  ]
  },
  "264944": {
   "id": "264944",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797887735890,
   "customers": 25,
   "peak": 25,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow.",
+  "comment": "As of 7:14am on 12/22, TEC is aware of an outage affecting the very end of Mt. Si Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
+  "x": 128166,
+  "y": 124959,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:14am on 12/22, TEC is aware of an outage affecting the very end of Mt. Si Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
    }
-  ],
-  "x": 128166,
-  "y": 124959
+  ]
  },
  "264945": {
   "id": "264945",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797890283144,
   "customers": 67,
   "peak": 67,
   "cause": "New Outage, Cause Unknown",
-  "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday.",
+  "comment": "As of 7:19am on 12/22, TEC is aware of spans down and a broken pole affecting the neighborhood around Edgewood and Camus. Crews plan to replace the pole and have power restored by the end of the day today.",
   "planned": false,
+  "x": 14342,
+  "y": 71277,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:19am on 12/22, TEC is aware of spans down and a broken pole affecting the neighborhood around Edgewood and Camus. Crews plan to replace the pole and have power restored by the end of the day today."
    }
-  ],
-  "x": 14342,
-  "y": 71277
+  ]
  },
  "264973": {
   "id": "264973",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797895121132,
   "customers": 7,
   "peak": 7,
   "cause": "Major Event",
-  "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
+  "comment": "As of 7:24am on 12/22, TEC is aware of a tree down with spans and a broken pole on Narrows Dr. Crews plan to replace the pole and get power restored at some point today for this outage.",
   "planned": false,
+  "x": 17039,
+  "y": 70815,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:24am on 12/22, TEC is aware of a tree down with spans and a broken pole on Narrows Dr. Crews plan to replace the pole and get power restored at some point today for this outage."
    }
-  ],
-  "x": 17039,
-  "y": 70815
+  ]
  },
  "264974": {
   "id": "264974",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797895550149,
   "customers": 1,
   "peak": 1,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
+  "comment": "As of 7:26am on 12/22, TEC is aware of a broken secondary pole along Cole Pl. We don't have an ETR at this time and ask that Members be prepared for an extended outage, possibly into tomorrow.",
   "planned": false,
+  "x": 17460,
+  "y": 69238,
   "notes": [
    {
     "t": 1797919611308,
     "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
+   },
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:26am on 12/22, TEC is aware of a broken secondary pole along Cole Pl. We don't have an ETR at this time and ask that Members be prepared for an extended outage, possibly into tomorrow."
    }
-  ],
-  "x": 17460,
-  "y": 69238
+  ]
  },
  "265029": {
   "id": "265029",
   "first_seen": 1797919611308,
-  "last_seen": 1797929625256,
+  "last_seen": 1797957673217,
   "time_off": 1797912579861,
   "customers": 1,
   "peak": 1,
   "cause": "New Outage, Cause Unknown",
   "comment": null,
   "planned": false,
-  "notes": [],
   "x": 122034,
-  "y": 123384
+  "y": 123384,
+  "notes": []
+ },
+ "265073": {
+  "id": "265073",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797932867206,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 94849,
+  "y": 149172,
+  "notes": []
+ },
+ "265079": {
+  "id": "265079",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797933109925,
+  "customers": 40,
+  "peak": 40,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:37am on 12/22, TEC is aware of an outage affecting 264th Ave South of the Firestation. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 95146,
+  "y": 150593,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:37am on 12/22, TEC is aware of an outage affecting 264th Ave South of the Firestation. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265080": {
+  "id": "265080",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797933103346,
+  "customers": 43,
+  "peak": 43,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:36am on 12/22, TEC is aware of an outage affecting Tolt Hill Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 100367,
+  "y": 148545,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:36am on 12/22, TEC is aware of an outage affecting Tolt Hill Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265083": {
+  "id": "265083",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797933688105,
+  "customers": 66,
+  "peak": 66,
+  "cause": "Major Event",
+  "comment": "As of 7:38am on 12/22, TEC is aware of an outage affecting 260th/47th/42nd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 94248,
+  "y": 150592,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:38am on 12/22, TEC is aware of an outage affecting 260th/47th/42nd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265085": {
+  "id": "265085",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797935940000,
+  "customers": 7,
+  "peak": 7,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:39am on 12/22, TEC is aware of multiple spans down and a broken transformer along 268th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 95715,
+  "y": 151430,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:39am on 12/22, TEC is aware of multiple spans down and a broken transformer along 268th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265089": {
+  "id": "265089",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797932207936,
+  "customers": 51,
+  "peak": 51,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:34am on 12/22, TEC is aware of spans down and a tree in the line along 268th Ave. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 95734,
+  "y": 150439,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:34am on 12/22, TEC is aware of spans down and a tree in the line along 268th Ave. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265095": {
+  "id": "265095",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797941820000,
+  "customers": 76,
+  "peak": 76,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:40am on 12/22, TEC is aware of an outage affecting the North and East side of Ames Lake. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 98000,
+  "y": 148641,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:40am on 12/22, TEC is aware of an outage affecting the North and East side of Ames Lake. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265098": {
+  "id": "265098",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797942618364,
+  "customers": 49,
+  "peak": 49,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:44am on 12/22, TEC is aware of an outage affecting the West side of Ames Lake. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 97794,
+  "y": 149294,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:44am on 12/22, TEC is aware of an outage affecting the West side of Ames Lake. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265106": {
+  "id": "265106",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797944876192,
+  "customers": 76,
+  "peak": 76,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:45am on 12/22, TEC is aware of an outage affecting the South side of Ames Lake and 280th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 98672,
+  "y": 149555,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:45am on 12/22, TEC is aware of an outage affecting the South side of Ames Lake and 280th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265122": {
+  "id": "265122",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797949156898,
+  "customers": 4,
+  "peak": 4,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:47am on 12/22, TEC is aware of a tree resting on an underground transformer on 261st Ct NE. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 94827,
+  "y": 147855,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:47am on 12/22, TEC is aware of a tree resting on an underground transformer on 261st Ct NE. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265123": {
+  "id": "265123",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797952542649,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 93734,
+  "y": 152635,
+  "notes": []
+ },
+ "265124": {
+  "id": "265124",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797953646512,
+  "customers": 7,
+  "peak": 7,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:49am on 12/22, TEC is aware of an outage affecting 269th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 96081,
+  "y": 148636,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:49am on 12/22, TEC is aware of an outage affecting 269th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265126": {
+  "id": "265126",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797890553000,
+  "customers": 3,
+  "peak": 3,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:50am on 12/22, TEC is aware of an outage affecting Members along Selma Circle. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "planned": false,
+  "x": 17753,
+  "y": 71273,
+  "notes": [
+   {
+    "t": 1797957673217,
+    "comment": "As of 7:50am on 12/22, TEC is aware of an outage affecting Members along Selma Circle. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   }
+  ]
+ },
+ "265127": {
+  "id": "265127",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797955224200,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 95202,
+  "y": 151390,
+  "notes": []
+ },
+ "265128": {
+  "id": "265128",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797955596590,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 95235,
+  "y": 152066,
+  "notes": []
+ },
+ "265129": {
+  "id": "265129",
+  "first_seen": 1797957673217,
+  "last_seen": 1797957673217,
+  "time_off": 1797956349644,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 97569,
+  "y": 150980,
+  "notes": []
  }
 }
