@@ -8,7 +8,7 @@
 body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1080px;margin:auto;padding:24px 16px 48px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
-.muted{color:var(--ink2)}
+.muted{color:var(--ink2)}a{color:var(--series)}
 #status{margin:4px 0 20px}
 .top{display:flex;gap:32px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
 .big{font-size:44px;font-weight:600;line-height:1.1}
@@ -48,7 +48,7 @@ summary{cursor:pointer;font-weight:600}
 .notes div{margin-top:8px;padding-left:10px;border-left:2px solid var(--grid)}.notes time{display:block;font-size:12px;color:var(--ink2)}
 </style></head><body><main>
 <h1>Tanner Electric outage history</h1>
-<div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility.</div>
+<div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility. Data source: <a href="https://outagemap-data.cloud.coop/tannerelectric/Hosted_Outage_Map/summary.json" target="_blank" rel="noopener">outagemap-data.cloud.coop</a></div>
 <div id="status" class="muted" role="status">Loading…</div>
 <label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 <div class="top">
