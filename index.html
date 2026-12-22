@@ -6,7 +6,7 @@
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--series:#338ced;--border:rgba(255,255,255,.1)}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+main{padding:24px clamp(16px,2vw,40px) 48px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
 .muted{color:var(--ink2)}header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0 24px;margin-bottom:16px}
 header>div:first-child{flex:1 1 420px;min-width:0}
@@ -20,7 +20,7 @@ header>div:first-child{flex:1 1 420px;min-width:0}
 .top{display:flex;gap:32px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
 .big{font-size:44px;font-weight:600;line-height:1.1}
 .mid{font-size:24px;font-weight:600}
-label{display:block;margin-bottom:12px}
+label{margin-left:auto}
 select{font:inherit;padding:4px 8px;margin-left:6px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px;min-width:0}
 .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -63,11 +63,11 @@ summary{cursor:pointer;font-weight:600}
 <div id="status" class="muted" role="status">Loading…</div>
 </div><div class="actions"><button id="find" type="button">Find closest outage</button><a class="source" href="https://tannerelectric.outagemap.coop/" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> Link to map</a></div></header>
 <div id="nearest" class="card" role="status" hidden></div>
-<label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 <div class="top">
   <div><div class="big" id="out">–</div><div class="muted" id="outNote">customers out now</div></div>
   <div><div class="mid" id="count">–</div><div class="muted">active outages</div></div>
   <div><div class="mid" id="peak">–</div><div class="muted">peak customers out in this period</div></div>
+  <label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 </div>
 <div><section class="card"><h2>Customers without power</h2><div id="main"></div></section>
 <div class="areas" id="areas"></div>
