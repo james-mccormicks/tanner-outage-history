@@ -33,7 +33,7 @@
  "264875": {
   "id": "264875",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797846015545,
   "customers": 29,
   "peak": 29,
@@ -102,7 +102,7 @@
  "264938": {
   "id": "264938",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797887065087,
   "customers": 2,
   "peak": 2,
@@ -125,11 +125,11 @@
  "264944": {
   "id": "264944",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797887735890,
   "customers": 25,
   "peak": 25,
-  "cause": "New Outage, Cause Unknown",
+  "cause": "Major Event",
   "comment": "As of 7:14am on 12/22, TEC is aware of an outage affecting the very end of Mt. Si Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
   "planned": false,
   "x": 128166,
@@ -171,7 +171,7 @@
  "264973": {
   "id": "264973",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797895121132,
   "customers": 7,
   "peak": 7,
@@ -194,7 +194,7 @@
  "264974": {
   "id": "264974",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797895550149,
   "customers": 1,
   "peak": 1,
@@ -217,7 +217,7 @@
  "265029": {
   "id": "265029",
   "first_seen": 1797919611308,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797912579861,
   "customers": 1,
   "peak": 1,
@@ -245,7 +245,7 @@
  "265079": {
   "id": "265079",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797933109925,
   "customers": 40,
   "peak": 40,
@@ -264,7 +264,7 @@
  "265080": {
   "id": "265080",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797933103346,
   "customers": 43,
   "peak": 43,
@@ -283,7 +283,7 @@
  "265083": {
   "id": "265083",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797933688105,
   "customers": 66,
   "peak": 66,
@@ -302,7 +302,7 @@
  "265085": {
   "id": "265085",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797935940000,
   "customers": 7,
   "peak": 7,
@@ -321,7 +321,7 @@
  "265089": {
   "id": "265089",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797932207936,
   "customers": 51,
   "peak": 51,
@@ -340,7 +340,7 @@
  "265095": {
   "id": "265095",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797941820000,
   "customers": 76,
   "peak": 76,
@@ -359,7 +359,7 @@
  "265098": {
   "id": "265098",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797942618364,
   "customers": 49,
   "peak": 49,
@@ -378,7 +378,7 @@
  "265106": {
   "id": "265106",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797944876192,
   "customers": 76,
   "peak": 76,
@@ -397,7 +397,7 @@
  "265122": {
   "id": "265122",
   "first_seen": 1797957673217,
-  "last_seen": 1797957673217,
+  "last_seen": 1797975777027,
   "time_off": 1797949156898,
   "customers": 4,
   "peak": 4,
@@ -505,6 +505,62 @@
   "planned": false,
   "x": 97569,
   "y": 150980,
+  "notes": []
+ },
+ "265131": {
+  "id": "265131",
+  "first_seen": 1797975777027,
+  "last_seen": 1797975777027,
+  "time_off": 1797955224200,
+  "customers": 8,
+  "peak": 8,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 95295,
+  "y": 151348,
+  "notes": []
+ },
+ "265134": {
+  "id": "265134",
+  "first_seen": 1797975777027,
+  "last_seen": 1797975777027,
+  "time_off": 1797960260031,
+  "customers": 15,
+  "peak": 15,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 97331,
+  "y": 149287,
+  "notes": []
+ },
+ "265135": {
+  "id": "265135",
+  "first_seen": 1797975777027,
+  "last_seen": 1797975777027,
+  "time_off": 1797963969529,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 16304,
+  "y": 73200,
+  "notes": []
+ },
+ "265174": {
+  "id": "265174",
+  "first_seen": 1797975777027,
+  "last_seen": 1797975777027,
+  "time_off": 1797972941538,
+  "customers": 3,
+  "peak": 3,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 14837,
+  "y": 70886,
   "notes": []
  }
 }
