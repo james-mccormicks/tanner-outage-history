@@ -9,6 +9,9 @@ body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-
 main{max-width:1080px;margin:auto;padding:24px 16px 48px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
 .muted{color:var(--ink2)}.source{display:inline-block;margin:12px 0 8px;padding:12px 20px;font-size:16px;font-weight:600;color:#fff;background:#2370cd;border-radius:8px;text-decoration:none}
+.near{margin:0 0 16px}.near button{font:inherit;font-weight:600;padding:10px 18px;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;cursor:pointer}
+.near button:hover:enabled{background:var(--grid)}.near button:disabled{opacity:.6;cursor:default}
+#nearest{margin:12px 0 0}#nearest p{margin:6px 0 0}
 .source:hover{background:#1b64be}.source:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #status{margin:4px 0 20px}
 .top{display:flex;gap:32px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
@@ -52,6 +55,7 @@ summary{cursor:pointer;font-weight:600}
 <div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility.</div>
 <a class="source" href="https://outagemap-data.cloud.coop/tannerelectric/Hosted_Outage_Map/summary.json" target="_blank" rel="noopener">View data source: outagemap-data.cloud.coop ↗</a>
 <div id="status" class="muted" role="status">Loading…</div>
+<div class="near"><button id="find" type="button">Find closest outage</button><div id="nearest" class="card" role="status" hidden></div></div>
 <label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 <div class="top">
   <div><div class="big" id="out">–</div><div class="muted" id="outNote">customers out now</div></div>
@@ -243,6 +247,57 @@ async function loadLive(){
   const areas=(feed.regionDataSets?.find(s=>s.id==='Serv_Terr')?.regions??[]).map(r=>({name:r.id??'Unassigned',out:r.numberOut??0,served:r.numberServed??null}));
   return {feed,check:{t,feed_updated:feed.lastUpdate??null,served:feed.totalServed??null,customers_out:feed.outages.reduce((n,o)=>n+(o.nbrOut??0),0),outage_count:feed.outages.length,areas}};
 }
+// Closest outage. The visitor's position is only used in this page; it is never sent or saved.
+const MAP=FEED.replace('summary.json',''),RADIUS=6378137,MILE=1609.344;
+let here=null;
+const mercator=(lat,lon)=>[RADIUS*lon*Math.PI/180,RADIUS*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))];
+// Distance from p to an outline, or 0 inside it.
+function toArea(p,ring){
+  let inside=false,best=Infinity;
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [ax,ay]=ring[j],[bx,by]=ring[i],dx=bx-ax,dy=by-ay;
+    if((ay>p[1])!==(by>p[1])&&p[0]<dx*(p[1]-ay)/dy+ax)inside=!inside;
+    const k=clamp(((p[0]-ax)*dx+(p[1]-ay)*dy)/(dx*dx+dy*dy||1),0,1);
+    best=Math.min(best,Math.hypot(p[0]-ax-k*dx,p[1]-ay-k*dy));
+  }
+  return inside?0:best;
+}
+function nearestMessage(...parts){$('nearest').replaceChildren(...parts.map(p=>typeof p==='string'?el('p','',p):p));$('nearest').hidden=false}
+function showNearest(){
+  if(!data)return nearestMessage('Outage data has not loaded yet. Try again in a moment.');
+  const p=[here.x-here.origin[0],here.y-here.origin[1]];
+  const active=data.outages.filter(o=>o.active),found=active.filter(o=>o.x!=null&&o.y!=null).map(o=>{
+    const area=here.areas.get(o.id);
+    // Web Mercator stretches distances by 1/cos(latitude).
+    return {o,area:!!area,miles:(area?toArea(p,area):Math.hypot(p[0]-o.x,p[1]-o.y))*here.scale/MILE};
+  }).sort((a,b)=>a.miles-b.miles)[0];
+  if(!found)return nearestMessage(active.length?'Outage locations could not be loaded. Try again in a minute.':'No active outages are listed right now.');
+  const {o,area,miles}=found,away=miles<.1?'less than 0.1 miles':`about ${miles.toLocaleString([],{maximumFractionDigits:miles<10?1:0})} miles`;
+  const parts=[el('strong','',area&&miles===0?'You appear to be inside a mapped outage area':`Closest outage: ${away} away`),
+    `${num(o.customers)} customer${o.customers===1?'':'s'} out since ${when(o.time_off)}. Cause: ${o.cause??'not given'}.`];
+  if(o.comment)parts.push(o.comment);
+  const accuracy=here.accuracy/MILE;
+  parts.push(el('p','muted',(accuracy>=.25?`Your device's location is only accurate to about ${accuracy.toLocaleString([],{maximumFractionDigits:accuracy<10?1:0})} miles. `:'')+'Distances are approximate, and this doesn’t confirm whether your address has power. Your location isn’t sent to or saved by this page.'));
+  nearestMessage(...parts);
+}
+$('find').onclick=async()=>{
+  const b=$('find');b.disabled=true;b.textContent='Finding your location…';
+  try{
+    if(!navigator.geolocation)throw {code:2};
+    const [{coords},config,bounds]=await Promise.all([
+      new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{timeout:15000,maximumAge:60000,enableHighAccuracy:true})),
+      get(MAP+'config.json'),
+      get(MAP+'outage.bounds.json').catch(()=>({})), // without outlines, use each outage's centre
+    ]);
+    const [x,y]=mercator(coords.latitude,coords.longitude);
+    here={x,y,scale:Math.cos(coords.latitude*Math.PI/180),accuracy:coords.accuracy,origin:config.mapSettings.boundaryExtent,
+      areas:new Map((bounds.outageBoundaries??[]).filter(a=>a.outageGeometry?.length>2).map(a=>[String(a.outageId),a.outageGeometry]))};
+    showNearest();
+  }catch(e){
+    here=null;
+    nearestMessage(e.code===1?'Location access is blocked. Allow it for this page in your browser, then try again.':e.code?'Your location could not be found. Check that location services are on, then try again.':'Outage locations could not be loaded. Try again in a minute.');
+  }finally{b.disabled=false;b.textContent='Find closest outage'}
+};
 let loading=false;
 async function load(){
   if(loading)return;loading=true;
@@ -255,7 +310,7 @@ async function load(){
       const {feed,check}=live.value,t=check.t;checks.set(t,check);
       for(const o of feed.outages){
         const id=String(o.id),old=known.get(id),n=o.nbrOut??0;
-        known.set(id,{id,first_seen:old?.first_seen??t,last_seen:t,time_off:o.timeOff??null,customers:n,peak:Math.max(n,old?.peak??0),cause:o.cause??null,comment:o.comment??null,planned:!!o.planned,notes:mergeNotes(old?.notes,[{t,comment:o.comment??null}])});
+        known.set(id,{id,first_seen:old?.first_seen??t,last_seen:t,time_off:o.timeOff??null,customers:n,peak:Math.max(n,old?.peak??0),cause:o.cause??null,comment:o.comment??null,planned:!!o.planned,x:o.x,y:o.y,notes:mergeNotes(old?.notes,[{t,comment:o.comment??null}])});
       }
     }
     const list=[...checks.values()].sort((a,b)=>a.t-b.t),latest=list.at(-1)??null;
@@ -264,6 +319,7 @@ async function load(){
       outages:[...known.values()].map(o=>({...o,active:o.last_seen===latest.t})).sort((a,b)=>b.last_seen-a.last_seen||b.customers-a.customers)};
   }finally{loading=false}
   drawOverview();if(!drag)render();
+  if(here)showNearest();
 }
 $('range').onchange=()=>{span=$('range').value*HOUR;data&&render()};let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(data){drawOverview();render()}},150)});
 load();setInterval(load,60000);
