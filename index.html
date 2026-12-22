@@ -134,7 +134,7 @@ footer{text-align:center}footer a{display:inline-block;padding:12px;color:var(--
 const $=id=>document.getElementById(id), num=n=>n==null?'–':n.toLocaleString();
 const when=t=>t?new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
 const AREA_EMOJI={'All areas':'🌎','Ames Lake':'🦆','Anderson Island':'🏝️','North Bend':'⛰️'};
-const causeEmoji=c=>!c?'':/tree|limb|branch/i.test(c)?'🌳':/animal|bird|squirrel/i.test(c)?'🐿️':/wind|storm|weather|major/i.test(c)?'🌪️':/unknown/i.test(c)?'🕵️':/vehicle|car\b/i.test(c)?'🚗':'🔧';
+const causeEmoji=c=>!c?'':/tree|limb|branch/i.test(c)?'🌳':/animal|bird|squirrel/i.test(c)?'🐿️':/wind|storm|weather|major/i.test(c)?'⛈️':/unknown/i.test(c)?'🕵️':/vehicle|car\b/i.test(c)?'🚗':'🔧';
 const withEmoji=(e,emoji)=>{if(emoji)e.dataset.emoji=emoji;return e};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const NS='http://www.w3.org/2000/svg';
