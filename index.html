@@ -23,7 +23,12 @@ header>div:first-child{flex:1 1 420px;min-width:0}
 label{margin-left:auto}
 select{font:inherit;padding:4px 8px;margin-left:6px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px;min-width:0}
-.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.graphs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.graphs .card{margin:0;padding:10px 12px 8px}
+.graphs h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 4px;font-size:14px;white-space:nowrap}
+.graphs h2 span{font-size:12px;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
+@media(max-width:960px){.graphs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.graphs{grid-template-columns:minmax(0,1fr)}}
 svg{display:block;width:100%;outline-offset:2px}
 svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto;position:relative}
@@ -48,7 +53,7 @@ th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 #win i::after{content:"";position:absolute;top:12px;bottom:12px;left:4px;width:3px;border-radius:2px;background:var(--series)}
 #win i:first-child{left:-6px}#win i:last-child{right:-6px}
 .ends{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}
-.small{min-height:100px}
+.plot{min-height:96px}
 .status::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--dot)}
 .active{--dot:#dc3c3d}.working{--dot:#fbb315}.resolved{--dot:#0aac23}
 .key{margin:0 0 10px;font-size:12px}
@@ -73,8 +78,7 @@ summary{cursor:pointer;font-weight:600}
   <div><div class="mid" id="peak">–</div><div class="muted">peak customers out in this period</div></div>
   <label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 </div>
-<div><section class="card"><h2>Customers without power</h2><div id="main"></div></section>
-<div class="areas" id="areas"></div>
+<div><section class="graphs" id="graphs" aria-label="Customers without power"></section>
 <section class="card" id="timeline" aria-label="Timeline">
   <div class="bar"><strong id="span">–</strong><button id="back" type="button">◀ Earlier</button><button id="fwd" type="button">Later ▶</button><button id="live" type="button">Latest</button></div>
   <div id="track"><svg id="over" preserveAspectRatio="none" aria-hidden="true"></svg><div id="win" tabindex="0" role="slider" aria-label="Time shown in the charts"><i></i><i></i></div></div>
@@ -103,16 +107,16 @@ let queued=0;
 const queue=()=>{queued||=requestAnimationFrame(()=>{queued=0;render()})};
 
 function chart(box,pts,t0,t1,name,h){
-  const w=Math.max(box.clientWidth,220),L=44,R=12,T=10,B=24;
-  const raw=Math.max(4,...pts.map(p=>p.v)),mag=10**Math.floor(Math.log10(raw/4));
-  const step=Math.max(1,[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*4>=raw&&Number.isInteger(s))||10*mag),max=step*4;
+  const w=Math.max(box.clientWidth,160),L=36,R=6,T=8,B=20;
+  const raw=Math.max(2,...pts.map(p=>p.v)),mag=10**Math.floor(Math.log10(raw/2));
+  const step=Math.max(1,[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*2>=raw&&Number.isInteger(s))||10*mag),max=step*2;
   const X=t=>L+(t-t0)/(t1-t0)*(w-L-R),Y=v=>h-B-v/max*(h-T-B);
   const s=document.createElementNS(NS,'svg');box.replaceChildren(s);
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('height',h);s.setAttribute('tabindex',0);s.setAttribute('role','img');
   s.setAttribute('aria-label',`${name}: ${pts.length} checks. Use left and right arrow keys to read values.`);
-  for(let i=0;i<=4;i++){const y=Y(step*i);sv(s,'line',{x1:L,x2:w-R,y1:y,y2:y,stroke:i?'var(--grid)':'var(--axis)'});sv(s,'text',{x:L-8,y:y+4,'text-anchor':'end'},num(step*i))}
-  const ticks=w>600?5:2,day=t1-t0<=36*36e5;
-  for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-6,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
+  for(let i=0;i<=2;i++){const y=Y(step*i);sv(s,'line',{x1:L,x2:w-R,y1:y,y2:y,stroke:i?'var(--grid)':'var(--axis)'});sv(s,'text',{x:L-8,y:y+4,'text-anchor':'end'},num(step*i))}
+  const ticks=w>420?2:1,day=t1-t0<=36*36e5;
+  for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-5,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
   if(!pts.length)return;
   // The line runs straight across any missed checks.
   let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+'h0'});
@@ -202,11 +206,20 @@ function render(){
   $('out').textContent=num(latest?.customers_out);$('count').textContent=num(latest?.outage_count);
   $('outNote').textContent=latest?.served?`of ${num(latest.served)} customers out as of the last good check`:'customers out as of the last good check';
   $('peak').textContent=checks.length?num(checks.reduce((m,c)=>Math.max(m,c.customers_out),0)):'–';
-  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,'Customers without power',160);
   const names=[...new Set(data.checks.flatMap(c=>c.areas.map(a=>a.name)))].filter(n=>n!=='Unassigned').sort();
-  $('areas').replaceChildren();
-  const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
-  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,n,100));
+  const panels=[
+    {name:'All areas',out:latest.customers_out,served:latest.served,pts:checks.map(c=>({t:c.t,v:c.customers_out}))},
+    ...names.map(name=>{
+      const now=latest.areas.find(a=>a.name===name);
+      return {name,out:now?.out,served:now?.served,pts:checks.flatMap(c=>{const a=c.areas.find(a=>a.name===name);return a?[{t:c.t,v:a.out}]:[]})};
+    }),
+  ];
+  $('graphs').replaceChildren(...panels.map(p=>{
+    const card=el('div','card'),title=el('h2','',p.name);
+    title.append(el('span','',`${num(p.out)} of ${num(p.served)} out`));
+    p.box=el('div','plot');card.append(title,p.box);return card;
+  }));
+  for(const p of panels)chart(p.box,p.pts,t0,t1,p.name,96);
   placeWindow(t0,t1);
   $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));return r}));
   if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
