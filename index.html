@@ -84,8 +84,6 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const NS='http://www.w3.org/2000/svg';
 const sv=(p,tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;p.append(e);return e};
 let data;
-// GitHub often starts scheduled checks late, so only a longer silence counts as a gap (2.5 x this).
-const EVERY=40*60*1000;
 // Time window shown on the page. span 0 = all history; end null = follow the latest data.
 const HOUR=36e5,MIN=HOUR/2;
 let span=24*HOUR,end=null;
@@ -97,7 +95,7 @@ function resize(t0,t1){const [,b]=domain();span=t1-t0;end=t1>=b?null:t1;$('range
 let queued=0;
 const queue=()=>{queued||=requestAnimationFrame(()=>{queued=0;render()})};
 
-function chart(box,pts,t0,t1,gap,name,h){
+function chart(box,pts,t0,t1,name,h){
   const w=Math.max(box.clientWidth,220),L=44,R=12,T=10,B=24;
   const raw=Math.max(4,...pts.map(p=>p.v)),mag=10**Math.floor(Math.log10(raw/4));
   const step=Math.max(1,[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*4>=raw&&Number.isInteger(s))||10*mag),max=step*4;
@@ -109,8 +107,8 @@ function chart(box,pts,t0,t1,gap,name,h){
   const ticks=w>600?5:2,day=t1-t0<=36*36e5;
   for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-6,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
   if(!pts.length)return;
-  // Missed checks leave a gap in the line instead of a guess.
-  let d='';pts.forEach((p,i)=>{d+=(i&&p.t-pts[i-1].t<=gap?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+'h0'});
+  // The line runs straight across any missed checks.
+  let d='';pts.forEach((p,i)=>{d+=(i?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+'h0'});
   sv(s,'path',{d,fill:'none',stroke:'var(--series)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
   const dot=(p)=>({cx:X(p.t),cy:Y(p.v)});
   const last=pts.at(-1);sv(s,'circle',{...dot(last),r:4,fill:'var(--series)',stroke:'var(--surface)','stroke-width':2});
@@ -160,17 +158,17 @@ function smsButton(o){
 function render(){
   if(!data)return;
   $('tip').hidden=true;
-  const {latest,problems}=data,[t0,t1]=view(),gap=data.everyMs*2.5;
+  const {latest,problems}=data,[t0,t1]=view();
   const checks=data.checks.filter(c=>c.t>=t0&&c.t<=t1),outages=data.outages.filter(o=>o.first_seen<=t1&&o.last_seen>=t0);
   $('status').textContent=`Last checked ${when(latest.t)}. Utility data updated ${when(latest.feed_updated)}. `+problems.map(p=>'⚠ '+p).join(' ');
   $('out').textContent=num(latest?.customers_out);$('count').textContent=num(latest?.outage_count);
   $('outNote').textContent=latest?.served?`of ${num(latest.served)} customers out as of the last good check`:'customers out as of the last good check';
   $('peak').textContent=checks.length?num(checks.reduce((m,c)=>Math.max(m,c.customers_out),0)):'–';
-  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,gap,'Customers without power',260);
+  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,'Customers without power',260);
   const names=[...new Set(data.checks.flatMap(c=>c.areas.map(a=>a.name)))].filter(n=>n!=='Unassigned').sort();
   $('areas').replaceChildren();
   const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
-  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,gap,n,150));
+  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,n,150));
   placeWindow(t0,t1);
   $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),noteCell(o),smsButton(o));return r}));
   if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=8;r.append(d);$('rows').append(r)}
@@ -180,8 +178,8 @@ function drawOverview(){
   const [a,b]=domain(),w=Math.max($('track').clientWidth,1),h=44,peak=new Map();
   // Keep the highest value per pixel so short spikes stay visible.
   for(const c of data.checks){const x=Math.round((c.t-a)/(b-a)*w),o=peak.get(x);peak.set(x,{t:c.t,v:Math.max(c.customers_out,o?.v??0)})}
-  const pts=[...peak],max=Math.max(1,...pts.map(p=>p[1].v)),gap=Math.max(data.everyMs*2.5,(b-a)/w*2.5);
-  let d='';pts.forEach(([x,p],i)=>{const y=(h-3-p.v/max*(h-8)).toFixed(1);d+=(i&&p.t-pts[i-1][1].t<=gap?'L':'M')+x+' '+y+'h0'});
+  const pts=[...peak],max=Math.max(1,...pts.map(p=>p[1].v));
+  let d='';pts.forEach(([x,p],i)=>{const y=(h-3-p.v/max*(h-8)).toFixed(1);d+=(i?'L':'M')+x+' '+y+'h0'});
   $('over').setAttribute('viewBox',`0 0 ${w} ${h}`);$('over').replaceChildren();
   sv($('over'),'path',{d,fill:'none',stroke:'var(--ink2)','stroke-width':1.5,'stroke-linecap':'round'});
   $('first').textContent=when(a);
@@ -318,7 +316,7 @@ async function load(){
     }
     const list=[...checks.values()].sort((a,b)=>a.t-b.t),latest=list.at(-1)??null;
     if(!latest){$('status').textContent='⚠ Outage data could not be loaded. Trying again in a minute.';return}
-    data={now:Date.now(),everyMs:EVERY,checks:list,latest,problems,
+    data={now:Date.now(),checks:list,latest,problems,
       outages:[...known.values()].map(o=>({...o,active:o.last_seen===latest.t})).sort((a,b)=>b.last_seen-a.last_seen||b.customers-a.customers)};
   }finally{loading=false}
   drawOverview();if(!drag)render();
