@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <title>Tanner Electric outage history</title>
 <style>
 :root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--series:#257de0;--border:rgba(11,11,11,.1)}
@@ -26,8 +27,9 @@ select{font:inherit;padding:4px 8px;margin-left:6px}
 .graphs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .graphs .card{margin:0;padding:10px 12px 8px}
 .graphs h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 4px;font-size:14px;white-space:nowrap}
+.graphs h2 b{font-weight:inherit}
 .graphs h2 span{font-size:12px;font-weight:400;color:var(--ink2);font-variant-numeric:tabular-nums}
-@media(max-width:960px){.graphs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1070px){.graphs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 svg{display:block;width:100%;outline-offset:2px}
 svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
@@ -36,7 +38,7 @@ table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--grid);vertical-align:top}
 th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 .n{text-align:right;font-variant-numeric:tabular-nums}
-.t{white-space:nowrap}.c{min-width:200px}
+.t{white-space:nowrap}.c{min-width:180px}
 .sms{font:inherit;font-size:12px;white-space:nowrap;min-width:78px;padding:3px 8px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;cursor:pointer}
 .sms:hover{background:var(--grid)}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -65,11 +67,13 @@ th[aria-sort] button::after{opacity:1}th[aria-sort=ascending] button::after{cont
 summary{cursor:pointer;font-weight:600}
 .notes{margin-top:6px}.notes summary{font-weight:400;font-size:12px;color:var(--ink2)}
 .notes div{margin-top:8px;padding-left:10px;border-left:2px solid var(--grid)}.notes time{display:block;font-size:12px;color:var(--ink2)}
+/* Decorative emoji. The second form tells screen readers to skip them. */
+[data-emoji]::before{content:attr(data-emoji) " ";content:attr(data-emoji) " " / ""}
 footer{text-align:center}footer a{display:inline-block;padding:12px;color:var(--ink2)}footer a:hover{color:var(--ink)}
 .sortby{display:none}
 .plot svg{touch-action:pan-y}
 /* Tablets and phones: each outage becomes a card instead of a wide table row. */
-@media(max-width:900px){
+@media(max-width:1070px){
   .sortby{display:block;margin:0 0 12px}
   #outages,#outages tbody{display:block}#outages thead{display:none}
   #outages tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px 0;border-top:1px solid var(--grid)}
@@ -85,6 +89,7 @@ footer{text-align:center}footer a{display:inline-block;padding:12px;color:var(--
   .card{padding:12px}
   .actions{width:100%}.actions>*{flex:1;text-align:center;white-space:nowrap}
   .top{gap:12px 24px;margin-bottom:12px}.top>div:first-child{flex-basis:100%}
+  .mid+[data-emoji]::before{content:none}
   .big{font-size:38px;line-height:1}.mid{font-size:20px}
   .top label{width:100%;display:flex;align-items:center}.top select{flex:1}
   .graphs{gap:8px;margin-bottom:8px}.graphs .card{padding:8px 10px 6px}
@@ -103,31 +108,34 @@ footer{text-align:center}footer a{display:inline-block;padding:12px;color:var(--
 }
 </style></head><body><main>
 <header><div>
-<h1>Tanner Electric outage history</h1>
+<h1 data-emoji="⚡">Tanner Electric outage history</h1>
 <div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility.</div>
 <div id="status" class="muted" role="status">Loading…</div>
-</div><div class="actions"><button id="find" type="button">Find closest outage</button><a class="source" href="https://tannerelectric.outagemap.coop/" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> Link to map</a></div></header>
+</div><div class="actions"><button id="find" data-emoji="📍" type="button">Find closest outage</button><a class="source" href="https://tannerelectric.outagemap.coop/" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> Link to map</a></div></header>
 <div id="nearest" class="card" role="status" hidden></div>
 <div class="top">
-  <div><div class="big" id="out">–</div><div class="muted" id="outNote">customers out now</div></div>
-  <div><div class="mid" id="count">–</div><div class="muted">active outages</div></div>
-  <div><div class="mid" id="peak">–</div><div class="muted">peak customers out in this period</div></div>
+  <div><div class="big" id="out">–</div><div class="muted" id="outNote" data-emoji="🕯️">customers out now</div></div>
+  <div><div class="mid" id="count">–</div><div class="muted" data-emoji="🚨">active outages</div></div>
+  <div><div class="mid" id="peak">–</div><div class="muted" data-emoji="📈">peak customers out in this period</div></div>
   <label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
 </div>
 <div><section class="graphs" id="graphs" aria-label="Customers without power"></section>
 <section class="card" id="timeline" aria-label="Timeline">
-  <div class="bar"><strong id="span">–</strong><button id="back" type="button">◀ Earlier</button><button id="fwd" type="button">Later ▶</button><button id="live" type="button">Latest</button></div>
+  <div class="bar"><strong id="span" data-emoji="🕰️">–</strong><button id="back" type="button">◀ Earlier</button><button id="fwd" type="button">Later ▶</button><button id="live" type="button">Latest</button></div>
   <div id="track"><svg id="over" preserveAspectRatio="none" aria-hidden="true"></svg><div id="win" tabindex="0" role="slider" aria-label="Time shown in the charts"><i></i><i></i></div></div>
   <div class="ends muted"><span id="first"></span><span>Now</span></div>
 </section></div>
-<section class="card"><h2>Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><label class="sortby">Sort by<select id="sortby"><option value="">Current, biggest first</option><option value="lost:-1">Newest outage</option><option value="lost:1">Oldest outage</option><option value="peak:-1">Highest peak</option><option value="status:1">Status</option><option value="region:1">Region</option><option value="cause:1">Cause</option><option value="other" hidden>Custom</option></select></label><div class="scroll"><table id="outages">
+<section class="card"><h2 data-emoji="🔦">Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><label class="sortby">Sort by<select id="sortby"><option value="">Current, biggest first</option><option value="lost:-1">Newest outage</option><option value="lost:1">Oldest outage</option><option value="peak:-1">Highest peak</option><option value="status:1">Status</option><option value="region:1">Region</option><option value="cause:1">Cause</option><option value="other" hidden>Custom</option></select></label><div class="scroll"><table id="outages">
 <thead><tr><th data-sort="status"><button type="button">Status</button></th><th class="n" data-sort="out"><button type="button">Out now</button></th><th class="n" data-sort="peak"><button type="button">Peak</button></th><th data-sort="lost"><button type="button">Power lost</button></th><th data-sort="listed"><button type="button">Last listed</button></th><th data-sort="cause"><button type="button">Cause</button></th><th data-sort="region"><button type="button">Region</button></th><th data-sort="note"><button type="button">Utility note</button></th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
-<footer><a href="https://github.com/james-mccormicks/tanner-outage-history" target="_blank" rel="noopener">View the code and data on GitHub</a></footer>
+<details class="card"><summary data-emoji="📋">Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
+<footer><a data-emoji="🐙" href="https://github.com/james-mccormicks/tanner-outage-history" target="_blank" rel="noopener">View the code and data on GitHub</a></footer>
 </main><div id="tip" hidden></div>
 <script>
 const $=id=>document.getElementById(id), num=n=>n==null?'–':n.toLocaleString();
 const when=t=>t?new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
+const AREA_EMOJI={'All areas':'🌎','Ames Lake':'🦆','Anderson Island':'🏝️','North Bend':'⛰️'};
+const causeEmoji=c=>!c?'':/tree|limb|branch/i.test(c)?'🌳':/animal|bird|squirrel/i.test(c)?'🐿️':/wind|storm|weather|major/i.test(c)?'🌪️':/unknown/i.test(c)?'🕵️':/vehicle|car\b/i.test(c)?'🚗':'🔧';
+const withEmoji=(e,emoji)=>{if(emoji)e.dataset.emoji=emoji;return e};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const NS='http://www.w3.org/2000/svg';
 const sv=(p,tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;p.append(e);return e};
@@ -209,6 +217,8 @@ const SORT={
   cause:[o=>o.cause,1],region:[o=>regionOf(o),1],note:[o=>o.comment,1],
 };
 let sort=null; // null keeps the default: current outages first, largest at the top
+function causeCell(o){const td=el('td');td.append(withEmoji(el('span','',(o.planned?'Planned. ':'')+(o.cause??'–')),causeEmoji(o.cause)));return td}
+function regionCell(o){const region=regionOf(o),td=el('td','t');td.append(withEmoji(el('span','',region??'–'),AREA_EMOJI[region]));return td}
 function sorted(list){
   if(!sort)return list;
   const value=SORT[sort.key][0];
@@ -228,7 +238,7 @@ function setSort(key,dir){
 for(const th of document.querySelectorAll('[data-sort]'))th.firstChild.onclick=()=>{const key=th.dataset.sort;setSort(key,sort?.key===key?-sort.dir:SORT[key][1])};
 $('sortby').onchange=()=>{const [key,dir]=$('sortby').value.split(':');setSort(key,+dir)};
 function smsButton(o){
-  const td=el('td'),b=el('button','sms','Copy SMS'),text=smsText(o);
+  const td=el('td'),b=withEmoji(el('button','sms','Copy SMS'),'💬'),text=smsText(o);
   b.type='button';b.title=text;
   b.onclick=async()=>{
     try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{b.textContent='Copy failed'}
@@ -255,13 +265,13 @@ function render(){
     }),
   ];
   $('graphs').replaceChildren(...panels.map(p=>{
-    const card=el('div','card'),title=el('h2','',p.name);
+    const card=el('div','card'),title=el('h2'),name=withEmoji(el('b','',p.name),AREA_EMOJI[p.name]);title.append(name);
     title.append(el('span','',`${num(p.out)} of ${num(p.served)} out`));
     p.box=el('div','plot');card.append(title,p.box);return card;
   }));
   for(const p of panels)chart(p.box,p.pts,t0,t1,p.name,96);
   placeWindow(t0,t1);
-  $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));
+  $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),causeCell(o),regionCell(o),noteCell(o),smsButton(o));
     [,'Out now','Peak','Power lost','Last listed','Cause',,'Utility note'].forEach((label,i)=>r.children[i].dataset.label=label);
     return r}));
   if(!outages.length){const r=el('tr'),d=el('td','muted empty','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
