@@ -2,7 +2,7 @@
 // Usage: node check.mjs [data folder]     (no dependencies)
 //   checks/YYYY-MM-DD.jsonl  one line per check, by UTC day
 //   checks/YYYY-MM.jsonl     a finished month in one file, so the page needs fewer downloads
-//   outages/YYYY-MM.json     outages listed during that month
+//   outages/YYYY-MM.json     outages listed during that month, with every version of the utility's note
 //   index.json               which files the page should load
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,9 +48,11 @@ export function record(dir, t, feed) {
   const all = readJson(file, {});
   for (const o of feed.outages) {
     const known = all[o.id] ?? old[o.id], n = o.nbrOut ?? 0;
+    const comment = o.comment ?? null, notes = [...(known?.notes ?? [])];
+    if (comment !== (notes.at(-1)?.comment ?? null)) notes.push({ t, comment });
     all[o.id] = {
       id: String(o.id), first_seen: known?.first_seen ?? t, last_seen: t, time_off: o.timeOff ?? null,
-      customers: n, peak: Math.max(n, known?.peak ?? 0), cause: o.cause ?? null, comment: o.comment ?? null, planned: !!o.planned,
+      customers: n, peak: Math.max(n, known?.peak ?? 0), cause: o.cause ?? null, comment, planned: !!o.planned, notes,
     };
   }
   fs.writeFileSync(file, JSON.stringify(all, null, 1) + '\n');

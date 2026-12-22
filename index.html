@@ -44,6 +44,8 @@ th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 .small{min-height:150px}
 #tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;z-index:2}
 summary{cursor:pointer;font-weight:600}
+.notes{margin-top:6px}.notes summary{font-weight:400;font-size:12px;color:var(--ink2)}
+.notes div{margin-top:8px;padding-left:10px;border-left:2px solid var(--grid)}.notes time{display:block;font-size:12px;color:var(--ink2)}
 </style></head><body><main>
 <h1>Tanner Electric outage history</h1>
 <div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility.</div>
@@ -124,6 +126,17 @@ function smsText(o){
     o.active?`Last update: ${when(data.latest.feed_updated??o.last_seen)}`:`Last listed: ${when(o.last_seen)}`,
   ].filter(Boolean).join('\n');
 }
+const openNotes=new Set(); // stays open when the table refreshes
+function noteCell(o){
+  const td=el('td','c',o.comment??'–'),earlier=(o.notes??[]).slice(0,-1).reverse();
+  if(earlier.length){
+    const d=el('details','notes');d.open=openNotes.has(o.id);
+    d.ontoggle=()=>d.open?openNotes.add(o.id):openNotes.delete(o.id);
+    d.append(el('summary','',`Earlier notes (${earlier.length})`),...earlier.map(n=>{const x=el('div');x.append(el('time','','First seen '+when(n.t)),n.comment??'(No note)');return x}));
+    td.append(d);
+  }
+  return td;
+}
 function smsButton(o){
   const td=el('td'),b=el('button','sms','Copy SMS'),text=smsText(o);
   b.type='button';b.title=text;
@@ -149,7 +162,7 @@ function render(){
   const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
   names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,gap,n,150));
   placeWindow(t0,t1);
-  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','c',o.comment??'–'),smsButton(o));return r}));
+  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),noteCell(o),smsButton(o));return r}));
   if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=8;r.append(d);$('rows').append(r)}
   $('log').replaceChildren(...checks.slice(-100).reverse().map(c=>{const r=el('tr');r.append(el('td','t',when(c.t)),el('td','n',num(c.customers_out)),el('td','n',num(c.outage_count)),el('td','',c.areas.map(a=>`${a.name} ${num(a.out)}`).join(', ')));return r}));
 }
@@ -201,6 +214,8 @@ const FEED='https://outagemap-data.cloud.coop/tannerelectric/Hosted_Outage_Map/s
 const owner=location.hostname.match(/^(.+)\.github\.io$/)?.[1];
 const DATA=owner?`https://raw.githubusercontent.com/${owner}/${location.pathname.split('/')[1]}/data/`:'data/';
 const get=async(url,type='json')=>{const r=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r[type]()};
+// Joins note histories in time order, dropping repeats of the same wording.
+const mergeNotes=(...lists)=>lists.flatMap(l=>l??[]).sort((a,b)=>a.t-b.t).filter((n,i,all)=>n.comment!==(all[i-1]?.comment??null));
 const checks=new Map(),known=new Map(),loaded=new Set();
 
 async function loadHistory(){
@@ -214,7 +229,7 @@ async function loadHistory(){
     ...index.outages.filter(f=>!loaded.has(f)).map(async f=>{
       for(const o of Object.values(await get(DATA+'outages/'+f))){
         const old=known.get(o.id);
-        known.set(o.id,{...(old?.last_seen>o.last_seen?old:o),first_seen:Math.min(o.first_seen,old?.first_seen??Infinity),peak:Math.max(o.peak,old?.peak??0)});
+        known.set(o.id,{...(old?.last_seen>o.last_seen?old:o),first_seen:Math.min(o.first_seen,old?.first_seen??Infinity),peak:Math.max(o.peak,old?.peak??0),notes:mergeNotes(old?.notes,o.notes)});
       }
       if(f!==index.outages.at(-1))loaded.add(f);
     }),
@@ -238,7 +253,7 @@ async function load(){
       const {feed,check}=live.value,t=check.t;checks.set(t,check);
       for(const o of feed.outages){
         const id=String(o.id),old=known.get(id),n=o.nbrOut??0;
-        known.set(id,{id,first_seen:old?.first_seen??t,last_seen:t,time_off:o.timeOff??null,customers:n,peak:Math.max(n,old?.peak??0),cause:o.cause??null,comment:o.comment??null,planned:!!o.planned});
+        known.set(id,{id,first_seen:old?.first_seen??t,last_seen:t,time_off:o.timeOff??null,customers:n,peak:Math.max(n,old?.peak??0),cause:o.cause??null,comment:o.comment??null,planned:!!o.planned,notes:mergeNotes(old?.notes,[{t,comment:o.comment??null}])});
       }
     }
     const list=[...checks.values()].sort((a,b)=>a.t-b.t),latest=list.at(-1)??null;
