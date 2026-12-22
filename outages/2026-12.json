@@ -26,7 +26,9 @@
     "t": 1797920511374,
     "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub, but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaining outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues while awaiting the restoration of the sub."
    }
-  ]
+  ],
+  "x": 96926,
+  "y": 150523
  },
  "264875": {
   "id": "264875",
@@ -43,7 +45,9 @@
     "t": 1797919611308,
     "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly."
    }
-  ]
+  ],
+  "x": 129102,
+  "y": 121103
  },
  "264925": {
   "id": "264925",
@@ -60,7 +64,9 @@
     "t": 1797919611308,
     "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night."
    }
-  ]
+  ],
+  "x": 125133,
+  "y": 120176
  },
  "264932": {
   "id": "264932",
@@ -77,7 +83,9 @@
     "t": 1797919611308,
     "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night."
    }
-  ]
+  ],
+  "x": 120123,
+  "y": 124877
  },
  "264938": {
   "id": "264938",
@@ -94,7 +102,9 @@
     "t": 1797919611308,
     "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow."
    }
-  ]
+  ],
+  "x": 124703,
+  "y": 124073
  },
  "264944": {
   "id": "264944",
@@ -111,7 +121,9 @@
     "t": 1797919611308,
     "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow."
    }
-  ]
+  ],
+  "x": 128166,
+  "y": 124959
  },
  "264945": {
   "id": "264945",
@@ -128,7 +140,9 @@
     "t": 1797919611308,
     "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday."
    }
-  ]
+  ],
+  "x": 14342,
+  "y": 71277
  },
  "264973": {
   "id": "264973",
@@ -145,7 +159,9 @@
     "t": 1797919611308,
     "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
    }
-  ]
+  ],
+  "x": 17039,
+  "y": 70815
  },
  "264974": {
   "id": "264974",
@@ -162,7 +178,9 @@
     "t": 1797919611308,
     "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
    }
-  ]
+  ],
+  "x": 17460,
+  "y": 69238
  },
  "265029": {
   "id": "265029",
@@ -174,6 +192,8 @@
   "cause": "New Outage, Cause Unknown",
   "comment": null,
   "planned": false,
-  "notes": []
+  "notes": [],
+  "x": 122034,
+  "y": 123384
  }
 }
