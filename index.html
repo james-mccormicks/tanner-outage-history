@@ -216,9 +216,8 @@ $('track').onpointerup=$('track').onpointercancel=()=>{drag=null};
 $('track').addEventListener('wheel',e=>{const d=e.deltaX||(e.shiftKey?e.deltaY:0);if(!data||!d)return;e.preventDefault();const [a,b]=domain();moveTo(view()[1]+d*(b-a)/$('track').clientWidth)},{passive:false});
 
 const FEED='https://outagemap-data.cloud.coop/tannerelectric/Hosted_Outage_Map/summary.json';
-// On GitHub Pages (owner.github.io/repo) history comes from the repository's data branch; elsewhere, from ./data.
-const owner=location.hostname.match(/^(.+)\.github\.io$/)?.[1];
-const DATA=owner?`https://raw.githubusercontent.com/${owner}/${location.pathname.split('/')[1]}/data/`:'data/';
+// History comes from the repository's data branch, or from ./data when testing on this computer.
+const DATA=['localhost','127.0.0.1'].includes(location.hostname)?'data/':'https://raw.githubusercontent.com/james-mccormicks/tanner-outage-history/data/';
 const get=async(url,type='json')=>{const r=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r[type]()};
 // Joins note histories in time order, dropping repeats of the same wording.
 const mergeNotes=(...lists)=>lists.flatMap(l=>l??[]).sort((a,b)=>a.t-b.t).filter((n,i,all)=>n.comment!==(all[i-1]?.comment??null));
