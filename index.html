@@ -31,7 +31,7 @@ table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--grid);vertical-align:top}
 th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 .n{text-align:right;font-variant-numeric:tabular-nums}
-.t{white-space:nowrap}.c{min-width:260px}
+.t{white-space:nowrap}.c{min-width:200px}
 .sms{font:inherit;font-size:12px;white-space:nowrap;min-width:78px;padding:3px 8px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;cursor:pointer}
 .sms:hover{background:var(--grid)}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -74,7 +74,7 @@ summary{cursor:pointer;font-weight:600}
   <div class="ends muted"><span id="first"></span><span>Now</span></div>
 </section></div>
 <section class="card"><h2>Outages in this period</h2><div class="scroll"><table>
-<thead><tr><th>Status</th><th class="n">Out now</th><th class="n">Peak</th><th>Power lost</th><th>Last listed</th><th>Cause</th><th>Utility note</th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<thead><tr><th>Status</th><th class="n">Out now</th><th class="n">Peak</th><th>Power lost</th><th>Last listed</th><th>Cause</th><th>Region</th><th>Utility note</th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
 </main><div id="tip" hidden></div>
 <script>
@@ -170,8 +170,8 @@ function render(){
   const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
   names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,n,150));
   placeWindow(t0,t1);
-  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),noteCell(o),smsButton(o));return r}));
-  if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=8;r.append(d);$('rows').append(r)}
+  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));return r}));
+  if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
   $('log').replaceChildren(...checks.slice(-100).reverse().map(c=>{const r=el('tr');r.append(el('td','t',when(c.t)),el('td','n',num(c.customers_out)),el('td','n',num(c.outage_count)),el('td','',c.areas.map(a=>`${a.name} ${num(a.out)}`).join(', ')));return r}));
 }
 function drawOverview(){
@@ -263,6 +263,19 @@ function toArea(p,ring){
   }
   return inside?0:best;
 }
+// The feed gives no region per outage, so find the utility service area that contains its location.
+let regions=null;
+async function loadRegions(){
+  if(regions)return;
+  const [config,areas]=await Promise.all([get(MAP+'config.json'),get(MAP+'region.Serv_Terr.json')]),[ox,oy]=config.mapSettings.boundaryExtent;
+  // Each ring is one flat list: a starting point, then the step to each next point.
+  regions=areas.map(a=>({name:a.attributes.name,rings:a.geometry.rings.map(flat=>{
+    const ring=[];let x=-ox,y=-oy;
+    for(let i=0;i<flat.length;i+=2)ring.push([x+=flat[i],y+=flat[i+1]]);
+    return ring;
+  })}));
+}
+const regionOf=o=>o.x==null||o.y==null?null:regions?.find(r=>r.rings.some(ring=>toArea([o.x,o.y],ring)===0))?.name;
 function nearestMessage(...parts){$('nearest').replaceChildren(...parts.map(p=>typeof p==='string'?el('p','',p):p));$('nearest').hidden=false}
 function showNearest(){
   if(!data)return nearestMessage('Outage data has not loaded yet. Try again in a moment.');
@@ -304,7 +317,7 @@ async function load(){
   if(loading)return;loading=true;
   const problems=[];
   try{
-    const [hist,live]=await Promise.allSettled([loadHistory(),loadLive()]);
+    const [hist,live]=await Promise.allSettled([loadHistory(),loadLive(),loadRegions()]);
     if(hist.status==='rejected')problems.push('Some history could not be loaded.');
     if(live.status==='rejected')problems.push('Current outages could not be loaded, so this shows the last recorded check.');
     else{

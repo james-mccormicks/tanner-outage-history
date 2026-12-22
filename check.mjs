@@ -52,7 +52,7 @@ export function record(dir, t, feed) {
     if (comment !== (notes.at(-1)?.comment ?? null)) notes.push({ t, comment });
     all[o.id] = {
       id: String(o.id), first_seen: known?.first_seen ?? t, last_seen: t, time_off: o.timeOff ?? null,
-      customers: n, peak: Math.max(n, known?.peak ?? 0), cause: o.cause ?? null, comment, planned: !!o.planned, notes,
+      customers: n, peak: Math.max(n, known?.peak ?? 0), cause: o.cause ?? null, comment, planned: !!o.planned, x: o.x ?? null, y: o.y ?? null, notes,
     };
   }
   fs.writeFileSync(file, JSON.stringify(all, null, 1) + '\n');
