@@ -2,7 +2,7 @@ name: Check outages
 
 on:
   schedule:
-    - cron: '7,37 * * * *' # every 30 minutes, avoiding the busy top of the hour
+    - cron: '7,22,37,52 * * * *' # every 15 minutes, avoiding the busy top of the hour
   workflow_dispatch:
 
 permissions:
