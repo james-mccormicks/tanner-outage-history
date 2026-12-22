@@ -1,0 +1,112 @@
+{
+ "264772": {
+  "id": "264772",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797815043994,
+  "customers": 1492,
+  "peak": 1492,
+  "cause": "Tree Growth/Break",
+  "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub, but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaining outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues while awaiting the restoration of the sub.",
+  "planned": false
+ },
+ "264875": {
+  "id": "264875",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797846015545,
+  "customers": 29,
+  "peak": 29,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly.",
+  "planned": false
+ },
+ "264925": {
+  "id": "264925",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797878441819,
+  "customers": 2,
+  "peak": 2,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night.",
+  "planned": false
+ },
+ "264932": {
+  "id": "264932",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797885374152,
+  "customers": 34,
+  "peak": 34,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night.",
+  "planned": false
+ },
+ "264938": {
+  "id": "264938",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797887065087,
+  "customers": 2,
+  "peak": 2,
+  "cause": "Major Event",
+  "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow.",
+  "planned": false
+ },
+ "264944": {
+  "id": "264944",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797887735890,
+  "customers": 25,
+  "peak": 25,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow.",
+  "planned": false
+ },
+ "264945": {
+  "id": "264945",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797890283144,
+  "customers": 67,
+  "peak": 67,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday.",
+  "planned": false
+ },
+ "264973": {
+  "id": "264973",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797895121132,
+  "customers": 7,
+  "peak": 7,
+  "cause": "Major Event",
+  "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
+  "planned": false
+ },
+ "264974": {
+  "id": "264974",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797895550149,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
+  "planned": false
+ },
+ "265029": {
+  "id": "265029",
+  "first_seen": 1797919611308,
+  "last_seen": 1797921215395,
+  "time_off": 1797912579861,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false
+ }
+}
