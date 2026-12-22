@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanner Electric outage history</title>
+<style>
+:root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--series:#257de0;--border:rgba(11,11,11,.1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--series:#338ced;--border:rgba(255,255,255,.1)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 8px}
+.muted{color:var(--ink2)}
+#status{margin:4px 0 20px}
+.top{display:flex;gap:32px;align-items:end;flex-wrap:wrap;margin-bottom:16px}
+.big{font-size:44px;font-weight:600;line-height:1.1}
+.mid{font-size:24px;font-weight:600}
+label{display:block;margin-bottom:12px}
+select{font:inherit;padding:4px 8px;margin-left:6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:16px;min-width:0}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+svg{display:block;width:100%;outline-offset:2px}
+svg text{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;position:relative}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--grid);vertical-align:top}
+th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.t{white-space:nowrap}.c{min-width:260px}
+.sms{font:inherit;font-size:12px;white-space:nowrap;min-width:78px;padding:3px 8px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;cursor:pointer}
+.sms:hover{background:var(--grid)}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#timeline{position:sticky;bottom:8px;z-index:1;padding:10px 16px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.bar strong{margin-right:auto}
+.bar button{font:inherit;font-size:12px;padding:3px 10px;color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;cursor:pointer}
+.bar button:hover:enabled{background:var(--grid)}.bar button:disabled{opacity:.4;cursor:default}
+#track{position:relative;height:44px;background:var(--page);border-radius:4px;touch-action:none;cursor:pointer;user-select:none}
+#track svg{position:absolute;inset:0;height:100%}
+#win{position:absolute;top:0;bottom:0;min-width:16px;border:1px solid var(--series);border-radius:4px;background:color-mix(in srgb,var(--series) 18%,transparent);cursor:grab}
+#win:active{cursor:grabbing}
+#win i{position:absolute;top:0;bottom:0;width:12px;cursor:ew-resize}
+#win i::after{content:"";position:absolute;top:12px;bottom:12px;left:4px;width:3px;border-radius:2px;background:var(--series)}
+#win i:first-child{left:-6px}#win i:last-child{right:-6px}
+.ends{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}
+.small{min-height:150px}
+#tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;z-index:2}
+summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>Tanner Electric outage history</h1>
+<div class="muted">Unofficial page, not run by Tanner Electric. To report an outage, contact the utility.</div>
+<div id="status" class="muted" role="status">Loading…</div>
+<label>Show<select id="range"><option value="1">1 hour</option><option value="6">6 hours</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">All history</option><option value="custom" hidden>Custom</option></select></label>
+<div class="top">
+  <div><div class="big" id="out">–</div><div class="muted" id="outNote">customers out now</div></div>
+  <div><div class="mid" id="count">–</div><div class="muted">active outages</div></div>
+  <div><div class="mid" id="peak">–</div><div class="muted">peak customers out in this period</div></div>
+</div>
+<div><section class="card"><h2>Customers without power</h2><div id="main"></div></section>
+<div class="areas" id="areas"></div>
+<section class="card" id="timeline" aria-label="Timeline">
+  <div class="bar"><strong id="span">–</strong><button id="back" type="button">◀ Earlier</button><button id="fwd" type="button">Later ▶</button><button id="live" type="button">Latest</button></div>
+  <div id="track"><svg id="over" preserveAspectRatio="none" aria-hidden="true"></svg><div id="win" tabindex="0" role="slider" aria-label="Time shown in the charts"><i></i><i></i></div></div>
+  <div class="ends muted"><span id="first"></span><span>Now</span></div>
+</section></div>
+<section class="card"><h2>Outages in this period</h2><div class="scroll"><table>
+<thead><tr><th>Status</th><th class="n">Out now</th><th class="n">Peak</th><th>Power lost</th><th>Last listed</th><th>Cause</th><th>Utility note</th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
+</main><div id="tip" hidden></div>
+<script>
+const $=id=>document.getElementById(id), num=n=>n==null?'–':n.toLocaleString();
+const when=t=>t?new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'–';
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const NS='http://www.w3.org/2000/svg';
+const sv=(p,tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;p.append(e);return e};
+let data;
+// GitHub often starts scheduled checks late, so only a longer silence counts as a gap (2.5 x this).
+const EVERY=18*60*1000;
+// Time window shown on the page. span 0 = all history; end null = follow the latest data.
+const HOUR=36e5,MIN=HOUR/2;
+let span=24*HOUR,end=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const domain=()=>[Math.min(data.checks[0]?.t??data.now,data.now-HOUR),data.now];
+function view(){const [a,b]=domain(),len=span?Math.min(span,b-a):b-a,e=end==null?b:clamp(end,a+len,b);return [e-len,e]}
+function moveTo(e){const [a,b]=domain(),[t0,t1]=view(),x=clamp(e,a+t1-t0,b);end=x>=b?null:x;queue()}
+function resize(t0,t1){const [,b]=domain();span=t1-t0;end=t1>=b?null:t1;$('range').value='custom';queue()}
+let queued=0;
+const queue=()=>{queued||=requestAnimationFrame(()=>{queued=0;render()})};
+
+function chart(box,pts,t0,t1,gap,name,h){
+  const w=Math.max(box.clientWidth,220),L=44,R=12,T=10,B=24;
+  const raw=Math.max(4,...pts.map(p=>p.v)),mag=10**Math.floor(Math.log10(raw/4));
+  const step=Math.max(1,[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*4>=raw&&Number.isInteger(s))||10*mag),max=step*4;
+  const X=t=>L+(t-t0)/(t1-t0)*(w-L-R),Y=v=>h-B-v/max*(h-T-B);
+  const s=document.createElementNS(NS,'svg');box.replaceChildren(s);
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('height',h);s.setAttribute('tabindex',0);s.setAttribute('role','img');
+  s.setAttribute('aria-label',`${name}: ${pts.length} checks. Use left and right arrow keys to read values.`);
+  for(let i=0;i<=4;i++){const y=Y(step*i);sv(s,'line',{x1:L,x2:w-R,y1:y,y2:y,stroke:i?'var(--grid)':'var(--axis)'});sv(s,'text',{x:L-8,y:y+4,'text-anchor':'end'},num(step*i))}
+  const ticks=w>600?5:2,day=t1-t0<=36*36e5;
+  for(let i=0;i<=ticks;i++){const t=t0+(t1-t0)*i/ticks;sv(s,'text',{x:X(t),y:h-6,'text-anchor':i==0?'start':i==ticks?'end':'middle'},new Date(t).toLocaleString([],day?{hour:'numeric',minute:'2-digit'}:t1-t0<ticks*864e5?{month:'short',day:'numeric',hour:'numeric'}:{month:'short',day:'numeric'}))}
+  if(!pts.length)return;
+  // Missed checks leave a gap in the line instead of a guess.
+  let d='';pts.forEach((p,i)=>{d+=(i&&p.t-pts[i-1].t<=gap?'L':'M')+X(p.t).toFixed(1)+' '+Y(p.v).toFixed(1)+'h0'});
+  sv(s,'path',{d,fill:'none',stroke:'var(--series)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'});
+  const dot=(p)=>({cx:X(p.t),cy:Y(p.v)});
+  const last=pts.at(-1);sv(s,'circle',{...dot(last),r:4,fill:'var(--series)',stroke:'var(--surface)','stroke-width':2});
+  const g=sv(s,'g',{visibility:'hidden'}),line=sv(g,'line',{y1:T,y2:h-B,stroke:'var(--axis)'}),mark=sv(g,'circle',{r:5,fill:'var(--series)',stroke:'var(--surface)','stroke-width':2});
+  let at=pts.length-1;
+  const show=i=>{at=Math.max(0,Math.min(pts.length-1,i));const p=pts[at],c=dot(p);line.setAttribute('x1',c.cx);line.setAttribute('x2',c.cx);mark.setAttribute('cx',c.cx);mark.setAttribute('cy',c.cy);g.setAttribute('visibility','visible');
+    const tip=$('tip');tip.replaceChildren(el('strong','',num(p.v)+' out'),el('div','muted',when(p.t)));tip.hidden=false;
+    const r=s.getBoundingClientRect(),x=r.left+c.cx*r.width/w;tip.style.left=(x+12+tip.offsetWidth>innerWidth?x-12-tip.offsetWidth:x+12)+'px';tip.style.top=Math.max(4,r.top+c.cy-20)+'px'};
+  const hide=()=>{g.setAttribute('visibility','hidden');$('tip').hidden=true};
+  s.onpointermove=e=>{const r=s.getBoundingClientRect(),t=t0+((e.clientX-r.left)*w/r.width-L)/(w-L-R)*(t1-t0);let lo=0,hi=pts.length-1;while(lo<hi){const m=(lo+hi)>>1;pts[m].t<t?lo=m+1:hi=m}show(lo&&t-pts[lo-1].t<pts[lo].t-t?lo-1:lo)};
+  s.onpointerleave=hide;s.onblur=hide;s.onfocus=()=>show(at);
+  s.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();show(at+k)}};
+}
+
+function smsText(o){
+  const people=n=>`${num(n)} customer${n===1?'':'s'}`;
+  return [
+    o.active?`Tanner Electric outage: ${people(o.customers)} out`:`Tanner Electric outage no longer listed (peak ${people(o.peak)} out)`,
+    o.time_off&&`Power lost: ${when(o.time_off)}`,
+    o.cause&&`Cause: ${o.cause}`,
+    o.planned?'Planned outage':null,
+    o.comment,
+    o.active?`Last update: ${when(data.latest.feed_updated??o.last_seen)}`:`Last listed: ${when(o.last_seen)}`,
+  ].filter(Boolean).join('\n');
+}
+function smsButton(o){
+  const td=el('td'),b=el('button','sms','Copy SMS'),text=smsText(o);
+  b.type='button';b.title=text;
+  b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(text);b.textContent='Copied ✓'}catch{b.textContent='Copy failed'}
+    setTimeout(()=>b.textContent='Copy SMS',2000);
+  };
+  td.append(b);return td;
+}
+
+function render(){
+  if(!data)return;
+  $('tip').hidden=true;
+  const {latest,problems}=data,[t0,t1]=view(),gap=data.everyMs*2.5;
+  const checks=data.checks.filter(c=>c.t>=t0&&c.t<=t1),outages=data.outages.filter(o=>o.first_seen<=t1&&o.last_seen>=t0);
+  $('status').textContent=`Last checked ${when(latest.t)}. Utility data updated ${when(latest.feed_updated)}. `+problems.map(p=>'⚠ '+p).join(' ');
+  $('out').textContent=num(latest?.customers_out);$('count').textContent=num(latest?.outage_count);
+  $('outNote').textContent=latest?.served?`of ${num(latest.served)} customers out as of the last good check`:'customers out as of the last good check';
+  $('peak').textContent=checks.length?num(checks.reduce((m,c)=>Math.max(m,c.customers_out),0)):'–';
+  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,gap,'Customers without power',260);
+  const names=[...new Set(data.checks.flatMap(c=>c.areas.map(a=>a.name)))].filter(n=>n!=='Unassigned').sort();
+  $('areas').replaceChildren();
+  const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
+  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,gap,n,150));
+  placeWindow(t0,t1);
+  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(el('td','t',o.active?'● Active':'No longer listed'),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','c',o.comment??'–'),smsButton(o));return r}));
+  if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=8;r.append(d);$('rows').append(r)}
+  $('log').replaceChildren(...checks.slice(-100).reverse().map(c=>{const r=el('tr');r.append(el('td','t',when(c.t)),el('td','n',num(c.customers_out)),el('td','n',num(c.outage_count)),el('td','',c.areas.map(a=>`${a.name} ${num(a.out)}`).join(', ')));return r}));
+}
+function drawOverview(){
+  const [a,b]=domain(),w=Math.max($('track').clientWidth,1),h=44,peak=new Map();
+  // Keep the highest value per pixel so short spikes stay visible.
+  for(const c of data.checks){const x=Math.round((c.t-a)/(b-a)*w),o=peak.get(x);peak.set(x,{t:c.t,v:Math.max(c.customers_out,o?.v??0)})}
+  const pts=[...peak],max=Math.max(1,...pts.map(p=>p[1].v)),gap=Math.max(data.everyMs*2.5,(b-a)/w*2.5);
+  let d='';pts.forEach(([x,p],i)=>{const y=(h-3-p.v/max*(h-8)).toFixed(1);d+=(i&&p.t-pts[i-1][1].t<=gap?'L':'M')+x+' '+y+'h0'});
+  $('over').setAttribute('viewBox',`0 0 ${w} ${h}`);$('over').replaceChildren();
+  sv($('over'),'path',{d,fill:'none',stroke:'var(--ink2)','stroke-width':1.5,'stroke-linecap':'round'});
+  $('first').textContent=when(a);
+}
+function placeWindow(t0,t1){
+  const [a,b]=domain(),win=$('win'),text=`${when(t0)} – ${when(t1)}`;
+  win.style.left=(t0-a)/(b-a)*100+'%';win.style.width=(t1-t0)/(b-a)*100+'%';
+  $('span').textContent=text+(end==null?' (latest)':'');
+  for(const [k,v] of [['valuemin',a],['valuemax',b],['valuenow',t1]])win.setAttribute('aria-'+k,Math.round(v));
+  win.setAttribute('aria-valuetext',text);
+  $('back').disabled=t0<=a;$('fwd').disabled=$('live').disabled=end==null;
+}
+const step=k=>{const [t0,t1]=view();moveTo(t1+k*(t1-t0))};
+$('back').onclick=()=>step(-.5);$('fwd').onclick=()=>step(.5);$('live').onclick=()=>{end=null;queue()};
+$('win').onkeydown=e=>{
+  const k={ArrowLeft:-.1,ArrowRight:.1,PageUp:-1,PageDown:1}[e.key];
+  if(k)step(k);else if(e.key==='Home')moveTo(-Infinity);else if(e.key==='End')moveTo(Infinity);else return;
+  e.preventDefault();
+};
+let drag=null;
+$('track').onpointerdown=e=>{
+  if(!data||e.button)return;
+  const track=$('track'),r=track.getBoundingClientRect(),[a,b]=domain(),ms=(b-a)/r.width;
+  let [t0,t1]=view();
+  const side=[...$('win').children].indexOf(e.target);
+  if(side<0&&e.target!==$('win')){const mid=a+(e.clientX-r.left)*ms;moveTo(mid+(t1-t0)/2);[t0,t1]=view()} // click on the track: centre there
+  drag={x:e.clientX,ms,t0,t1,side,a,b};track.setPointerCapture(e.pointerId);
+};
+$('track').onpointermove=e=>{
+  if(!drag)return;
+  const {t0,t1,side,a,b}=drag,d=(e.clientX-drag.x)*drag.ms;
+  if(!d)return;
+  if(side===0)resize(clamp(t0+d,a,t1-MIN),t1);else if(side===1)resize(t0,clamp(t1+d,t0+MIN,b));else moveTo(t1+d);
+};
+$('track').onpointerup=$('track').onpointercancel=()=>{drag=null};
+$('track').addEventListener('wheel',e=>{const d=e.deltaX||(e.shiftKey?e.deltaY:0);if(!data||!d)return;e.preventDefault();const [a,b]=domain();moveTo(view()[1]+d*(b-a)/$('track').clientWidth)},{passive:false});
+
+const FEED='https://outagemap-data.cloud.coop/tannerelectric/Hosted_Outage_Map/summary.json';
+// On GitHub Pages (owner.github.io/repo) history comes from the repository's data branch; elsewhere, from ./data.
+const owner=location.hostname.match(/^(.+)\.github\.io$/)?.[1];
+const DATA=owner?`https://raw.githubusercontent.com/${owner}/${location.pathname.split('/')[1]}/data/`:'data/';
+const get=async(url,type='json')=>{const r=await fetch(url,{signal:AbortSignal.timeout(20000),cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return r[type]()};
+const checks=new Map(),known=new Map(),loaded=new Set();
+
+async function loadHistory(){
+  const index=await get(DATA+'index.json'),newest=index.checks.at(-1);
+  await Promise.all([
+    // Finished days never change, so only the newest file is read again.
+    ...index.checks.filter(f=>!loaded.has(f)).map(async f=>{
+      for(const line of (await get(DATA+'checks/'+f,'text')).split('\n'))if(line){const c=JSON.parse(line);checks.set(c.t,c)}
+      if(f!==newest)loaded.add(f);
+    }),
+    ...index.outages.filter(f=>!loaded.has(f)).map(async f=>{
+      for(const o of Object.values(await get(DATA+'outages/'+f))){
+        const old=known.get(o.id);
+        known.set(o.id,{...(old?.last_seen>o.last_seen?old:o),first_seen:Math.min(o.first_seen,old?.first_seen??Infinity),peak:Math.max(o.peak,old?.peak??0)});
+      }
+      if(f!==index.outages.at(-1))loaded.add(f);
+    }),
+  ]);
+}
+async function loadLive(){
+  const feed=await get(FEED),t=Date.now();
+  if(!Array.isArray(feed.outages))throw Error('unexpected format');
+  const areas=(feed.regionDataSets?.find(s=>s.id==='Serv_Terr')?.regions??[]).map(r=>({name:r.id??'Unassigned',out:r.numberOut??0,served:r.numberServed??null}));
+  return {feed,check:{t,feed_updated:feed.lastUpdate??null,served:feed.totalServed??null,customers_out:feed.outages.reduce((n,o)=>n+(o.nbrOut??0),0),outage_count:feed.outages.length,areas}};
+}
+let loading=false;
+async function load(){
+  if(loading)return;loading=true;
+  const problems=[];
+  try{
+    const [hist,live]=await Promise.allSettled([loadHistory(),loadLive()]);
+    if(hist.status==='rejected')problems.push('Some history could not be loaded.');
+    if(live.status==='rejected')problems.push('Current outages could not be loaded, so this shows the last recorded check.');
+    else{
+      const {feed,check}=live.value,t=check.t;checks.set(t,check);
+      for(const o of feed.outages){
+        const id=String(o.id),old=known.get(id),n=o.nbrOut??0;
+        known.set(id,{id,first_seen:old?.first_seen??t,last_seen:t,time_off:o.timeOff??null,customers:n,peak:Math.max(n,old?.peak??0),cause:o.cause??null,comment:o.comment??null,planned:!!o.planned});
+      }
+    }
+    const list=[...checks.values()].sort((a,b)=>a.t-b.t),latest=list.at(-1)??null;
+    if(!latest){$('status').textContent='⚠ Outage data could not be loaded. Trying again in a minute.';return}
+    data={now:Date.now(),everyMs:EVERY,checks:list,latest,problems,
+      outages:[...known.values()].map(o=>({...o,active:o.last_seen===latest.t})).sort((a,b)=>b.last_seen-a.last_seen||b.customers-a.customers)};
+  }finally{loading=false}
+  drawOverview();if(!drag)render();
+}
+$('range').onchange=()=>{span=$('range').value*HOUR;data&&render()};let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(data){drawOverview();render()}},150)});
+load();setInterval(load,60000);
+</script></body></html>
