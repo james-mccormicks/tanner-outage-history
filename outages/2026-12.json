@@ -8,7 +8,25 @@
   "peak": 1492,
   "cause": "Tree Growth/Break",
   "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub, but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaining outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues while awaiting the restoration of the sub.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 1:49pm on 12/21, we are still waiting for PSE to provide an update to their transmission outage. At this time, we do not have an ETR from them. We are asking our Members to be prepared for an extended outage which may last through the night."
+   },
+   {
+    "t": 1797919911361,
+    "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaing outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues awaiting the restoration of the sub."
+   },
+   {
+    "t": 1797920211372,
+    "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaining outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues awaiting the restoration of the sub."
+   },
+   {
+    "t": 1797920511374,
+    "comment": "As of 10:00 p.m., PSE attempted to restore power to the sub, but it did not hold. We are working closely with them and hoping to have power restored to the sub tonight. At that point, remaining outages will be revealed and addressed tomorrow. In the meantime, the crew is working on known issues while awaiting the restoration of the sub."
+   }
+  ]
  },
  "264875": {
   "id": "264875",
@@ -19,7 +37,13 @@
   "peak": 29,
   "cause": "New Outage, Cause Unknown",
   "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 1:53pm on 12/21, TEC is aware of an outage affecting Middlefork Rd. We do not have an ETR but anticipate the power to be out until at least tomorrow. Please plan accordingly."
+   }
+  ]
  },
  "264925": {
   "id": "264925",
@@ -30,7 +54,13 @@
   "peak": 2,
   "cause": "New Outage, Cause Unknown",
   "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 2:12pm on 12/21, TEC is aware of a limb in the line off 150th. We do not have an ETR at this time but anticipate power to be out into the night."
+   }
+  ]
  },
  "264932": {
   "id": "264932",
@@ -41,7 +71,13 @@
   "peak": 34,
   "cause": "New Outage, Cause Unknown",
   "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 2:06pm on 12/21, TEC is aware of multiple issues along 434th. We do not have an ETR but anticipate the power to be off at least through the night."
+   }
+  ]
  },
  "264938": {
   "id": "264938",
@@ -52,7 +88,13 @@
   "peak": 2,
   "cause": "Major Event",
   "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 2:07pm on 12/21, TEC is aware of line down near the intersection of Mt. Si Rd. and 464th. We do not have an ETR at this time, but anticipate the power to be off until at least tomorrow."
+   }
+  ]
  },
  "264944": {
   "id": "264944",
@@ -63,7 +105,13 @@
   "peak": 25,
   "cause": "New Outage, Cause Unknown",
   "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 1:29pm on 12/21, TEC is aware of an outage affecting the very end of Mt. Si Rd. Please plan for an extended outage into tomorrow."
+   }
+  ]
  },
  "264945": {
   "id": "264945",
@@ -74,7 +122,13 @@
   "peak": 67,
   "cause": "New Outage, Cause Unknown",
   "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "6:40pm Update: Camas/Edgewood outage requires a pole changeout which cannot be done until Tuesday."
+   }
+  ]
  },
  "264973": {
   "id": "264973",
@@ -85,7 +139,13 @@
   "peak": 7,
   "cause": "Major Event",
   "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 3:19pm on 12/21, TEC is aware of a tree across the road and a broken pole on Narrows Dr. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
+   }
+  ]
  },
  "264974": {
   "id": "264974",
@@ -96,7 +156,13 @@
   "peak": 1,
   "cause": "New Outage, Cause Unknown",
   "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly.",
-  "planned": false
+  "planned": false,
+  "notes": [
+   {
+    "t": 1797919611308,
+    "comment": "As of 7:10pm on 12/21, TEC is aware of a tree across the road and a broken pole on Cole Place. We do not have an ETR but don't anticipate getting to this repair until at least tomorrow 12/22. Please plan accordingly."
+   }
+  ]
  },
  "265029": {
   "id": "265029",
@@ -107,6 +173,7 @@
   "peak": 1,
   "cause": "New Outage, Cause Unknown",
   "comment": null,
-  "planned": false
+  "planned": false,
+  "notes": []
  }
 }
