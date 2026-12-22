@@ -48,10 +48,14 @@ th{border:0;color:var(--ink2);font-weight:500;white-space:nowrap}
 #win i::after{content:"";position:absolute;top:12px;bottom:12px;left:4px;width:3px;border-radius:2px;background:var(--series)}
 #win i:first-child{left:-6px}#win i:last-child{right:-6px}
 .ends{display:flex;justify-content:space-between;font-size:11px;margin-top:4px}
-.small{min-height:150px}
+.small{min-height:100px}
 .status::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--dot)}
 .active{--dot:#dc3c3d}.working{--dot:#fbb315}.resolved{--dot:#0aac23}
 .key{margin:0 0 10px;font-size:12px}
+th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+th button:hover,th[aria-sort] button{color:var(--ink)}
+th button::after{content:"↕";display:inline-block;width:1em;margin-left:3px;text-align:center;opacity:.4}
+th[aria-sort] button::after{opacity:1}th[aria-sort=ascending] button::after{content:"↑"}th[aria-sort=descending] button::after{content:"↓"}
 #tip{position:fixed;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;z-index:2}
 summary{cursor:pointer;font-weight:600}
 .notes{margin-top:6px}.notes summary{font-weight:400;font-size:12px;color:var(--ink2)}
@@ -77,7 +81,7 @@ summary{cursor:pointer;font-weight:600}
   <div class="ends muted"><span id="first"></span><span>Now</span></div>
 </section></div>
 <section class="card"><h2>Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><div class="scroll"><table>
-<thead><tr><th>Status</th><th class="n">Out now</th><th class="n">Peak</th><th>Power lost</th><th>Last listed</th><th>Cause</th><th>Region</th><th>Utility note</th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<thead><tr><th data-sort="status"><button type="button">Status</button></th><th class="n" data-sort="out"><button type="button">Out now</button></th><th class="n" data-sort="peak"><button type="button">Peak</button></th><th data-sort="lost"><button type="button">Power lost</button></th><th data-sort="listed"><button type="button">Last listed</button></th><th data-sort="cause"><button type="button">Cause</button></th><th data-sort="region"><button type="button">Region</button></th><th data-sort="note"><button type="button">Utility note</button></th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
 </main><div id="tip" hidden></div>
 <script>
@@ -152,10 +156,33 @@ function noteCell(o){
 const WORK=/\bcrews?\b.*\b(working|repairing|responding|on[- ]?site|on scene|en route|dispatched)\b|\bworking (on|to (restore|repair|fix))\b|\brepairs? (is |are )?(underway|in progress)\b/i;
 const NOT_NOW=/\b(not|no|cannot|unable|until|will|once|after|before|tomorrow)\b|n[’']t\b/i;
 const isWorking=note=>(note??'').split(/[.!?]\s+|\n+/).some(line=>WORK.test(line)&&!NOT_NOW.test(line));
+const statusOf=o=>!o.active?['resolved','Resolved']:isWorking(o.comment)?['working','Working']:['active','Active'];
 function statusCell(o){
-  const [cls,name]=!o.active?['resolved','Resolved']:isWorking(o.comment)?['working','Working']:['active','Active'],td=el('td','t');
+  const [cls,name]=statusOf(o),td=el('td','t');
   td.append(el('span','status '+cls,name));return td;
 }
+// Table sorting: the first click puts the largest or newest first (A to Z for text), the next click reverses it.
+const SORT={
+  status:[o=>['Active','Working','Resolved'].indexOf(statusOf(o)[1]),1],
+  out:[o=>o.active?o.customers:null,-1],peak:[o=>o.peak,-1],lost:[o=>o.time_off,-1],listed:[o=>o.last_seen,-1],
+  cause:[o=>o.cause,1],region:[o=>regionOf(o),1],note:[o=>o.comment,1],
+};
+let sort=null; // null keeps the default: current outages first, largest at the top
+function sorted(list){
+  if(!sort)return list;
+  const value=SORT[sort.key][0];
+  return [...list].sort((a,b)=>{
+    const x=value(a),y=value(b);
+    if(x==null||y==null)return (x==null)-(y==null); // blanks always go last
+    return (typeof x==='string'?x.localeCompare(y,undefined,{sensitivity:'base'}):x-y)*sort.dir;
+  });
+}
+for(const th of document.querySelectorAll('[data-sort]'))th.firstChild.onclick=()=>{
+  const key=th.dataset.sort;
+  sort={key,dir:sort?.key===key?-sort.dir:SORT[key][1]};
+  for(const h of document.querySelectorAll('[data-sort]'))h===th?h.setAttribute('aria-sort',sort.dir>0?'ascending':'descending'):h.removeAttribute('aria-sort');
+  if(data)render();
+};
 function smsButton(o){
   const td=el('td'),b=el('button','sms','Copy SMS'),text=smsText(o);
   b.type='button';b.title=text;
@@ -175,13 +202,13 @@ function render(){
   $('out').textContent=num(latest?.customers_out);$('count').textContent=num(latest?.outage_count);
   $('outNote').textContent=latest?.served?`of ${num(latest.served)} customers out as of the last good check`:'customers out as of the last good check';
   $('peak').textContent=checks.length?num(checks.reduce((m,c)=>Math.max(m,c.customers_out),0)):'–';
-  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,'Customers without power',260);
+  chart($('main'),checks.map(c=>({t:c.t,v:c.customers_out})),t0,t1,'Customers without power',160);
   const names=[...new Set(data.checks.flatMap(c=>c.areas.map(a=>a.name)))].filter(n=>n!=='Unassigned').sort();
   $('areas').replaceChildren();
   const boxes=names.map(n=>{const now=latest.areas.find(a=>a.name===n),c=el('section','card'),b=el('div','small');c.append(el('h2','',n),el('div','muted',now?`${num(now.out)} of ${num(now.served)} out now`:'Not in latest data'),b);$('areas').append(c);return b});
-  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,n,150));
+  names.forEach((n,i)=>chart(boxes[i],checks.flatMap(c=>{const a=c.areas.find(a=>a.name===n);return a?[{t:c.t,v:a.out}]:[]}),t0,t1,n,100));
   placeWindow(t0,t1);
-  $('rows').replaceChildren(...outages.map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));return r}));
+  $('rows').replaceChildren(...sorted(outages).map(o=>{const r=el('tr');r.append(statusCell(o),el('td','n',o.active?num(o.customers):'–'),el('td','n',num(o.peak)),el('td','t',when(o.time_off)),el('td','t',when(o.last_seen)),el('td','',(o.planned?'Planned. ':'')+(o.cause??'–')),el('td','t',regionOf(o)??'–'),noteCell(o),smsButton(o));return r}));
   if(!outages.length){const r=el('tr'),d=el('td','muted','No outages recorded in this period.');d.colSpan=9;r.append(d);$('rows').append(r)}
   $('log').replaceChildren(...checks.slice(-100).reverse().map(c=>{const r=el('tr');r.append(el('td','t',when(c.t)),el('td','n',num(c.customers_out)),el('td','n',num(c.outage_count)),el('td','',c.areas.map(a=>`${a.name} ${num(a.out)}`).join(', ')));return r}));
 }
