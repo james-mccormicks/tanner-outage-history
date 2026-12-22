@@ -65,6 +65,7 @@ th[aria-sort] button::after{opacity:1}th[aria-sort=ascending] button::after{cont
 summary{cursor:pointer;font-weight:600}
 .notes{margin-top:6px}.notes summary{font-weight:400;font-size:12px;color:var(--ink2)}
 .notes div{margin-top:8px;padding-left:10px;border-left:2px solid var(--grid)}.notes time{display:block;font-size:12px;color:var(--ink2)}
+footer{text-align:center}footer a{display:inline-block;padding:12px;color:var(--ink2)}footer a:hover{color:var(--ink)}
 .sortby{display:none}
 .plot svg{touch-action:pan-y}
 /* Tablets and phones: each outage becomes a card instead of a wide table row. */
@@ -122,6 +123,7 @@ summary{cursor:pointer;font-weight:600}
 <section class="card"><h2>Outages in this period</h2><p class="key muted">“Working” is a guess from the wording of the utility’s note. “Resolved” means the utility no longer lists the outage.</p><label class="sortby">Sort by<select id="sortby"><option value="">Current, biggest first</option><option value="lost:-1">Newest outage</option><option value="lost:1">Oldest outage</option><option value="peak:-1">Highest peak</option><option value="status:1">Status</option><option value="region:1">Region</option><option value="cause:1">Cause</option><option value="other" hidden>Custom</option></select></label><div class="scroll"><table id="outages">
 <thead><tr><th data-sort="status"><button type="button">Status</button></th><th class="n" data-sort="out"><button type="button">Out now</button></th><th class="n" data-sort="peak"><button type="button">Peak</button></th><th data-sort="lost"><button type="button">Power lost</button></th><th data-sort="listed"><button type="button">Last listed</button></th><th data-sort="cause"><button type="button">Cause</button></th><th data-sort="region"><button type="button">Region</button></th><th data-sort="note"><button type="button">Utility note</button></th><th><span class="sr">Text message</span></th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details class="card"><summary>Check log (latest 100)</summary><div class="scroll"><table><thead><tr><th>Checked</th><th class="n">Customers out</th><th class="n">Outages</th><th>By area</th></tr></thead><tbody id="log"></tbody></table></div></details>
+<footer><a href="https://github.com/james-mccormicks/tanner-outage-history" target="_blank" rel="noopener">View the code and data on GitHub</a></footer>
 </main><div id="tip" hidden></div>
 <script>
 const $=id=>document.getElementById(id), num=n=>n==null?'–':n.toLocaleString();
