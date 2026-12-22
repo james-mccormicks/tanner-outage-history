@@ -81,7 +81,7 @@ const NS='http://www.w3.org/2000/svg';
 const sv=(p,tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;p.append(e);return e};
 let data;
 // GitHub often starts scheduled checks late, so only a longer silence counts as a gap (2.5 x this).
-const EVERY=18*60*1000;
+const EVERY=40*60*1000;
 // Time window shown on the page. span 0 = all history; end null = follow the latest data.
 const HOUR=36e5,MIN=HOUR/2;
 let span=24*HOUR,end=null;
