@@ -264,12 +264,12 @@
  "265080": {
   "id": "265080",
   "first_seen": 1797957673217,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797933103346,
   "customers": 43,
   "peak": 43,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 7:36am on 12/22, TEC is aware of an outage affecting Tolt Hill Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 100367,
   "y": 148545,
@@ -277,18 +277,22 @@
    {
     "t": 1797957673217,
     "comment": "As of 7:36am on 12/22, TEC is aware of an outage affecting Tolt Hill Rd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
    }
   ]
  },
  "265083": {
   "id": "265083",
   "first_seen": 1797957673217,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797933688105,
   "customers": 66,
   "peak": 66,
   "cause": "Major Event",
-  "comment": "As of 7:38am on 12/22, TEC is aware of an outage affecting 260th/47th/42nd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "comment": "As of 12:31pm on 12/23, we are giving the 260th/47th/42nd outage an ETR of 3:30pm. Crews are on-site and working to clear both the road and our downed lines.",
   "planned": false,
   "x": 94248,
   "y": 150592,
@@ -296,18 +300,22 @@
    {
     "t": 1797957673217,
     "comment": "As of 7:38am on 12/22, TEC is aware of an outage affecting 260th/47th/42nd. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 12:31pm on 12/23, we are giving the 260th/47th/42nd outage an ETR of 3:30pm. Crews are on-site and working to clear both the road and our downed lines."
    }
   ]
  },
  "265085": {
   "id": "265085",
   "first_seen": 1797957673217,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797935940000,
   "customers": 7,
   "peak": 7,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 7:39am on 12/22, TEC is aware of multiple spans down and a broken transformer along 268th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 95715,
   "y": 151430,
@@ -315,18 +323,22 @@
    {
     "t": 1797957673217,
     "comment": "As of 7:39am on 12/22, TEC is aware of multiple spans down and a broken transformer along 268th. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
    }
   ]
  },
  "265089": {
   "id": "265089",
   "first_seen": 1797957673217,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797932207936,
   "customers": 51,
   "peak": 51,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 7:34am on 12/22, TEC is aware of spans down and a tree in the line along 268th Ave. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 95734,
   "y": 150439,
@@ -334,6 +346,10 @@
    {
     "t": 1797957673217,
     "comment": "As of 7:34am on 12/22, TEC is aware of spans down and a tree in the line along 268th Ave. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
    }
   ]
  },
@@ -401,12 +417,12 @@
  "265122": {
   "id": "265122",
   "first_seen": 1797957673217,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797949156898,
   "customers": 4,
   "peak": 4,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 7:47am on 12/22, TEC is aware of a tree resting on an underground transformer on 261st Ct NE. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage.",
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 94827,
   "y": 147855,
@@ -414,6 +430,10 @@
    {
     "t": 1797957673217,
     "comment": "As of 7:47am on 12/22, TEC is aware of a tree resting on an underground transformer on 261st Ct NE. We don't have an ETR at this time. As crews work through our issues, ETRs will be placed once a crew is on-site at each outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
    }
   ]
  },
@@ -514,16 +534,21 @@
  "265131": {
   "id": "265131",
   "first_seen": 1797975777027,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797955224200,
   "customers": 8,
   "peak": 8,
   "cause": "New Outage, Cause Unknown",
-  "comment": null,
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 95295,
   "y": 151348,
-  "notes": []
+  "notes": [
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
+   }
+  ]
  },
  "265134": {
   "id": "265134",
@@ -570,7 +595,7 @@
  "265225": {
   "id": "265225",
   "first_seen": 1797990553661,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1797982940680,
   "customers": 14,
   "peak": 14,
@@ -584,12 +609,12 @@
  "265323": {
   "id": "265323",
   "first_seen": 1798040675862,
-  "last_seen": 1798040675862,
+  "last_seen": 1798059403749,
   "time_off": 1798013520000,
   "customers": 2,
   "peak": 2,
   "cause": "Major Event",
-  "comment": "We have identified wire is down. As of 12:27am, we do not have an ETR for this outage.",
+  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
   "planned": false,
   "x": 95106,
   "y": 150320,
@@ -597,7 +622,25 @@
    {
     "t": 1798040675862,
     "comment": "We have identified wire is down. As of 12:27am, we do not have an ETR for this outage."
+   },
+   {
+    "t": 1798059403749,
+    "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
    }
   ]
+ },
+ "265423": {
+  "id": "265423",
+  "first_seen": 1798059403749,
+  "last_seen": 1798059403749,
+  "time_off": 1798051549560,
+  "customers": 2,
+  "peak": 2,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 98358,
+  "y": 149133,
+  "notes": []
  }
 }
