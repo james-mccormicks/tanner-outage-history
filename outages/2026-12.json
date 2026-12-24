@@ -599,7 +599,7 @@
  "265225": {
   "id": "265225",
   "first_seen": 1797990553661,
-  "last_seen": 1798098663695,
+  "last_seen": 1798125666091,
   "time_off": 1797982940680,
   "customers": 14,
   "peak": 14,
@@ -659,6 +659,20 @@
   "planned": false,
   "x": 120187,
   "y": 124614,
+  "notes": []
+ },
+ "265724": {
+  "id": "265724",
+  "first_seen": 1798125666091,
+  "last_seen": 1798125666091,
+  "time_off": 1798113131223,
+  "customers": 23,
+  "peak": 23,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 18076,
+  "y": 71019,
   "notes": []
  }
 }
