@@ -264,12 +264,12 @@
  "265080": {
   "id": "265080",
   "first_seen": 1797957673217,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1797933103346,
   "customers": 43,
   "peak": 43,
   "cause": "New Outage, Cause Unknown",
-  "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location.",
+  "comment": " TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETR is 6:45 PM 12/23/26.",
   "planned": false,
   "x": 100367,
   "y": 148545,
@@ -281,6 +281,10 @@
    {
     "t": 1798059403749,
     "comment": "As of 9:30am 12/23/26, TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETRs will be updated as crews get on site at each location."
+   },
+   {
+    "t": 1798075409471,
+    "comment": " TEC has pulled crew from Anderson Island in an effort to get as many people as possible back on today. Crews will be working in both North Bend & Ames Lake. ETR is 6:45 PM 12/23/26."
    }
   ]
  },
@@ -310,7 +314,7 @@
  "265085": {
   "id": "265085",
   "first_seen": 1797957673217,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1797935940000,
   "customers": 7,
   "peak": 7,
@@ -333,7 +337,7 @@
  "265089": {
   "id": "265089",
   "first_seen": 1797957673217,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1797932207936,
   "customers": 51,
   "peak": 51,
@@ -417,7 +421,7 @@
  "265122": {
   "id": "265122",
   "first_seen": 1797957673217,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1797949156898,
   "customers": 4,
   "peak": 4,
@@ -595,7 +599,7 @@
  "265225": {
   "id": "265225",
   "first_seen": 1797990553661,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1797982940680,
   "customers": 14,
   "peak": 14,
@@ -632,7 +636,7 @@
  "265423": {
   "id": "265423",
   "first_seen": 1798059403749,
-  "last_seen": 1798059403749,
+  "last_seen": 1798075409471,
   "time_off": 1798051549560,
   "customers": 2,
   "peak": 2,
@@ -641,6 +645,20 @@
   "planned": false,
   "x": 98358,
   "y": 149133,
+  "notes": []
+ },
+ "265572": {
+  "id": "265572",
+  "first_seen": 1798075409471,
+  "last_seen": 1798075409471,
+  "time_off": 1798061801436,
+  "customers": 2,
+  "peak": 2,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 120187,
+  "y": 124614,
   "notes": []
  }
 }
