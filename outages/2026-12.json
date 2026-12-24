@@ -599,11 +599,11 @@
  "265225": {
   "id": "265225",
   "first_seen": 1797990553661,
-  "last_seen": 1798125666091,
+  "last_seen": 1798145208377,
   "time_off": 1797982940680,
   "customers": 14,
   "peak": 14,
-  "cause": "New Outage, Cause Unknown",
+  "cause": "Material/Equipment Fault",
   "comment": null,
   "planned": false,
   "x": 112063,
