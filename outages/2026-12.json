@@ -678,7 +678,7 @@
  "265827": {
   "id": "265827",
   "first_seen": 1798293083723,
-  "last_seen": 1798310196053,
+  "last_seen": 1798323990056,
   "time_off": 1798279440000,
   "customers": 39,
   "peak": 39,
@@ -857,15 +857,148 @@
  "265936": {
   "id": "265936",
   "first_seen": 1798310196053,
-  "last_seen": 1798310196053,
+  "last_seen": 1798323990056,
   "time_off": 1798277880000,
   "customers": 5,
   "peak": 5,
   "cause": "New Outage, Cause Unknown",
-  "comment": null,
+  "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR.",
   "planned": false,
   "x": 123909,
   "y": 124247,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR."
+   }
+  ]
+ },
+ "265938": {
+  "id": "265938",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798277880000,
+  "customers": 4,
+  "peak": 4,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR.",
+  "planned": false,
+  "x": 124285,
+  "y": 124464,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR."
+   }
+  ]
+ },
+ "265939": {
+  "id": "265939",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798277880000,
+  "customers": 3,
+  "peak": 3,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR.",
+  "planned": false,
+  "x": 125067,
+  "y": 124248,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR."
+   }
+  ]
+ },
+ "265940": {
+  "id": "265940",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798277880000,
+  "customers": 7,
+  "peak": 7,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR.",
+  "planned": false,
+  "x": 125086,
+  "y": 123749,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "We are aware of an outage in the area. We have a crew out working and assess the damage. At this time, we do not have an ETR."
+   }
+  ]
+ },
+ "265978": {
+  "id": "265978",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798291020000,
+  "customers": 201,
+  "peak": 201,
+  "cause": "Major Event",
+  "comment": "Crew have arrived on site. We are aware of wire being down. As of now, ETR is set for 6PM.",
+  "planned": false,
+  "x": 122449,
+  "y": 117950,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "Crew have arrived on site. We are aware of wire being down. As of now, ETR is set for 6PM."
+   }
+  ]
+ },
+ "265979": {
+  "id": "265979",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798291020000,
+  "customers": 2,
+  "peak": 2,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage affecting this area. At this moment, we do not have an ETR.",
+  "planned": false,
+  "x": 124082,
+  "y": 117846,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "We are aware of an outage affecting this area. At this moment, we do not have an ETR."
+   }
+  ]
+ },
+ "265982": {
+  "id": "265982",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798320060000,
+  "customers": 2,
+  "peak": 2,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "TEC is aware of an outage affecting this are. At this time, it is confirmed a tree on the line. We do not have an ETR at this moment.",
+  "planned": false,
+  "x": 124255,
+  "y": 122717,
+  "notes": [
+   {
+    "t": 1798323990056,
+    "comment": "TEC is aware of an outage affecting this are. At this time, it is confirmed a tree on the line. We do not have an ETR at this moment."
+   }
+  ]
+ },
+ "265983": {
+  "id": "265983",
+  "first_seen": 1798323990056,
+  "last_seen": 1798323990056,
+  "time_off": 1798323540000,
+  "customers": 1,
+  "peak": 1,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 124307,
+  "y": 117735,
   "notes": []
  }
 }
