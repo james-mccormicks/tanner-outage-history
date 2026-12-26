@@ -678,16 +678,21 @@
  "265827": {
   "id": "265827",
   "first_seen": 1798293083723,
-  "last_seen": 1798293083723,
+  "last_seen": 1798310196053,
   "time_off": 1798279440000,
-  "customers": 29,
-  "peak": 29,
-  "cause": "New Outage, Cause Unknown",
-  "comment": null,
+  "customers": 39,
+  "peak": 39,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time.",
   "planned": false,
-  "x": 129102,
-  "y": 121103,
-  "notes": []
+  "x": 128579,
+  "y": 121623,
+  "notes": [
+   {
+    "t": 1798310196053,
+    "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time."
+   }
+  ]
  },
  "265839": {
   "id": "265839",
@@ -771,6 +776,96 @@
   "planned": false,
   "x": 123939,
   "y": 118016,
+  "notes": []
+ },
+ "265923": {
+  "id": "265923",
+  "first_seen": 1798310196053,
+  "last_seen": 1798310196053,
+  "time_off": 1798291020000,
+  "customers": 278,
+  "peak": 278,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time.",
+  "planned": false,
+  "x": 124238,
+  "y": 118573,
+  "notes": [
+   {
+    "t": 1798310196053,
+    "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time."
+   }
+  ]
+ },
+ "265931": {
+  "id": "265931",
+  "first_seen": 1798310196053,
+  "last_seen": 1798310196053,
+  "time_off": 1798300749466,
+  "customers": 201,
+  "peak": 201,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time.",
+  "planned": false,
+  "x": 122449,
+  "y": 117950,
+  "notes": [
+   {
+    "t": 1798310196053,
+    "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time."
+   }
+  ]
+ },
+ "265934": {
+  "id": "265934",
+  "first_seen": 1798310196053,
+  "last_seen": 1798310196053,
+  "time_off": 1798282091000,
+  "customers": 321,
+  "peak": 321,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage affecting the east side of the Ames Lake Territory. We have a crew assessing damage but at this moment, we do not have an ETR.",
+  "planned": false,
+  "x": 97894,
+  "y": 149624,
+  "notes": [
+   {
+    "t": 1798310196053,
+    "comment": "We are aware of an outage affecting the east side of the Ames Lake Territory. We have a crew assessing damage but at this moment, we do not have an ETR."
+   }
+  ]
+ },
+ "265935": {
+  "id": "265935",
+  "first_seen": 1798310196053,
+  "last_seen": 1798310196053,
+  "time_off": 1798282091000,
+  "customers": 717,
+  "peak": 717,
+  "cause": "Major Event",
+  "comment": "We are aware of an outage affecting the east side of the Ames Lake Territory. We have a crew assessing damage but at this moment, we do not have an ETR.",
+  "planned": false,
+  "x": 98278,
+  "y": 150031,
+  "notes": [
+   {
+    "t": 1798310196053,
+    "comment": "We are aware of an outage affecting the east side of the Ames Lake Territory. We have a crew assessing damage but at this moment, we do not have an ETR."
+   }
+  ]
+ },
+ "265936": {
+  "id": "265936",
+  "first_seen": 1798310196053,
+  "last_seen": 1798310196053,
+  "time_off": 1798277880000,
+  "customers": 5,
+  "peak": 5,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 123909,
+  "y": 124247,
   "notes": []
  }
 }
