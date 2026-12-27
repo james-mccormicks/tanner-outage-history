@@ -1,2 +1,3 @@
 {"t":1798336423401,"feed_updated":1798336408576,"served":5619,"customers_out":94,"outage_count":11,"areas":[{"name":"North Bend","out":63,"served":2641},{"name":"Anderson Island","out":31,"served":1341},{"name":"Ames Lake","out":0,"served":1515}]}
 {"t":1798360973372,"feed_updated":1798360929036,"served":5619,"customers_out":36,"outage_count":7,"areas":[{"name":"Anderson Island","out":17,"served":1341},{"name":"North Bend","out":19,"served":2641},{"name":"Ames Lake","out":0,"served":1515}]}
+{"t":1798386308266,"feed_updated":1798386297460,"served":5619,"customers_out":0,"outage_count":0,"areas":[{"name":"North Bend","out":0,"served":2641},{"name":"Ames Lake","out":0,"served":1515},{"name":"Anderson Island","out":0,"served":1341}]}
