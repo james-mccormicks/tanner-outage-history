@@ -880,7 +880,7 @@
  "265938": {
   "id": "265938",
   "first_seen": 1798323990056,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798277880000,
   "customers": 4,
   "peak": 4,
@@ -899,7 +899,7 @@
  "265939": {
   "id": "265939",
   "first_seen": 1798323990056,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798277880000,
   "customers": 3,
   "peak": 3,
@@ -918,7 +918,7 @@
  "265940": {
   "id": "265940",
   "first_seen": 1798323990056,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798277880000,
   "customers": 7,
   "peak": 7,
@@ -956,7 +956,7 @@
  "265979": {
   "id": "265979",
   "first_seen": 1798323990056,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798291020000,
   "customers": 2,
   "peak": 2,
@@ -975,7 +975,7 @@
  "265982": {
   "id": "265982",
   "first_seen": 1798323990056,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798320060000,
   "customers": 2,
   "peak": 2,
@@ -1008,11 +1008,11 @@
  "265986": {
   "id": "265986",
   "first_seen": 1798336423401,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798329342766,
   "customers": 17,
   "peak": 17,
-  "cause": "New Outage, Cause Unknown",
+  "cause": "Tree Growth/Break",
   "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available.",
   "planned": false,
   "x": 17031,
@@ -1065,7 +1065,7 @@
  "265992": {
   "id": "265992",
   "first_seen": 1798336423401,
-  "last_seen": 1798336423401,
+  "last_seen": 1798360973372,
   "time_off": 1798330920000,
   "customers": 1,
   "peak": 1,
