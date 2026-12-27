@@ -678,12 +678,12 @@
  "265827": {
   "id": "265827",
   "first_seen": 1798293083723,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798279440000,
   "customers": 39,
   "peak": 39,
   "cause": "Major Event",
-  "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time.",
+  "comment": "Crew will begin working on the outage affecting Middle Fork Road. At this time, ETR is 1:00AM 12/27/26.",
   "planned": false,
   "x": 128579,
   "y": 121623,
@@ -691,6 +691,10 @@
    {
     "t": 1798310196053,
     "comment": "We are aware of an outage in your area. Crews will begin working on the multiple outages once it is safe to do so. There is no ETA at this time."
+   },
+   {
+    "t": 1798336423401,
+    "comment": "Crew will begin working on the outage affecting Middle Fork Road. At this time, ETR is 1:00AM 12/27/26."
    }
   ]
  },
@@ -857,7 +861,7 @@
  "265936": {
   "id": "265936",
   "first_seen": 1798310196053,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798277880000,
   "customers": 5,
   "peak": 5,
@@ -876,7 +880,7 @@
  "265938": {
   "id": "265938",
   "first_seen": 1798323990056,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798277880000,
   "customers": 4,
   "peak": 4,
@@ -895,7 +899,7 @@
  "265939": {
   "id": "265939",
   "first_seen": 1798323990056,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798277880000,
   "customers": 3,
   "peak": 3,
@@ -914,7 +918,7 @@
  "265940": {
   "id": "265940",
   "first_seen": 1798323990056,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798277880000,
   "customers": 7,
   "peak": 7,
@@ -952,7 +956,7 @@
  "265979": {
   "id": "265979",
   "first_seen": 1798323990056,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798291020000,
   "customers": 2,
   "peak": 2,
@@ -971,7 +975,7 @@
  "265982": {
   "id": "265982",
   "first_seen": 1798323990056,
-  "last_seen": 1798323990056,
+  "last_seen": 1798336423401,
   "time_off": 1798320060000,
   "customers": 2,
   "peak": 2,
@@ -999,6 +1003,77 @@
   "planned": false,
   "x": 124307,
   "y": 117735,
+  "notes": []
+ },
+ "265986": {
+  "id": "265986",
+  "first_seen": 1798336423401,
+  "last_seen": 1798336423401,
+  "time_off": 1798329342766,
+  "customers": 17,
+  "peak": 17,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available.",
+  "planned": false,
+  "x": 17031,
+  "y": 72338,
+  "notes": [
+   {
+    "t": 1798336423401,
+    "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available."
+   }
+  ]
+ },
+ "265989": {
+  "id": "265989",
+  "first_seen": 1798336423401,
+  "last_seen": 1798336423401,
+  "time_off": 1798329480000,
+  "customers": 3,
+  "peak": 3,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available.",
+  "planned": false,
+  "x": 18228,
+  "y": 71291,
+  "notes": [
+   {
+    "t": 1798336423401,
+    "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available."
+   }
+  ]
+ },
+ "265991": {
+  "id": "265991",
+  "first_seen": 1798336423401,
+  "last_seen": 1798336423401,
+  "time_off": 1798329540000,
+  "customers": 11,
+  "peak": 11,
+  "cause": "New Outage, Cause Unknown",
+  "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available.",
+  "planned": false,
+  "x": 15984,
+  "y": 71199,
+  "notes": [
+   {
+    "t": 1798336423401,
+    "comment": "TEC is aware of an outage affecting this area. At this moment, we do not have an ETR available."
+   }
+  ]
+ },
+ "265992": {
+  "id": "265992",
+  "first_seen": 1798336423401,
+  "last_seen": 1798336423401,
+  "time_off": 1798330920000,
+  "customers": 1,
+  "peak": 1,
+  "cause": "Major Event",
+  "comment": null,
+  "planned": false,
+  "x": 123939,
+  "y": 118016,
   "notes": []
  }
 }
