@@ -1075,5 +1075,19 @@
   "x": 123939,
   "y": 118016,
   "notes": []
+ },
+ "266324": {
+  "id": "266324",
+  "first_seen": 1798673556667,
+  "last_seen": 1798673556667,
+  "time_off": 1798671470416,
+  "customers": 13,
+  "peak": 13,
+  "cause": "New Outage, Cause Unknown",
+  "comment": null,
+  "planned": false,
+  "x": 13714,
+  "y": 66545,
+  "notes": []
  }
 }
